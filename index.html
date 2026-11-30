@@ -2321,6 +2321,12 @@ img, svg { -webkit-user-drag: none; }
 .plan-today { min-height: 34px; }
 .plan-add { width: 34px; height: 34px; }
 .dcard-link { padding: 8px 0; margin: -8px 0; }
+.range-mini { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+.range-mini .range-btn { flex: 0 0 auto; padding: 6px 10px; font-size: 12px; }
+.ms-line { text-align: center; margin: 8px 0 4px; font-size: 14px; color: #d4baeb; }
+.ms-t.ahead { color: #a3e635; } .ms-t.behind { color: #fb923c; }
+.w-chart .wl-end { font-size: 13px; }
+.dcard > .w-chart { margin-top: 10px; }
 .field-grid.prim .input { height: 52px; font-size: 22px; }
 .field-grid.prim .field-label { font-size: 13px; }
 .field-grid.sec .input { height: 40px; font-size: 15px; }
@@ -2722,7 +2728,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "4.6";
+const APP_VERSION = "4.7";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -3634,13 +3640,15 @@ function renderMsGauge(ms, compact) {
       <div class="w-track"><div class="w-fill" style="width:${pct}%"></div><span class="w-pct">${pct}%</span></div>
       <span class="t-goal">🏁 ${fmtKg(m.kg)}</span>
     </div>`;
-  return `<div class="w-gauge">
+  const ab = ms.hit ? "" : ms.overdue ? ` · <span class="ms-t behind">overdue</span>`
+    : Math.abs(ms.ahead) < 0.05 ? ` · <span class="ms-t">on track</span>`
+    : ms.ahead > 0 ? ` · <span class="ms-t ahead">${fmtKg(ms.ahead)} ahead</span>` : ` · <span class="ms-t behind">${fmtKg(-ms.ahead)} behind</span>`;
+  return `<div class="w-gauge t-gauge">
     <div class="w-track"><div class="w-fill" style="width:${pct}%"></div><span class="w-pct">${pct}%</span></div>
-    <div class="w-scale"><span>${fmtKg(m.fromKg)}</span><span>🏁 ${fmtKg(m.kg)}</span></div>
-    <div class="ms-main">${main}${msAheadHTML(ms)}</div>
-    ${typeof s.goal === "number" ? `<div class="ms-sub">Goal ${fmtKg(s.goal)} · ${ws_goalToGoTxt(ms)}</div>` : ""}
-    ${ms.hit ? `<div class="ds-actions"><button class="ghost-btn" data-ms-next>🏁 SET NEXT MILESTONE</button></div>` : ""}
-  </div>`;
+    <span class="t-goal">🏁 ${fmtKg(m.kg, 0)}</span>
+  </div>
+  <div class="ms-line">${ms.hit ? `✓ ${fmtKg(m.kg)} hit · ${shortDate(m.hitDate)}` : `${fmtKg(Math.max(0, ms.toGo))} to go by ${shortDate(m.date)}`}${ab}</div>
+  ${ms.hit ? `<div class="ds-actions"><button class="ghost-btn" data-ms-next>🏁 SET NEXT MILESTONE</button></div>` : ""}`;
 }
 function ws_goalToGoTxt(ms) { return ms.goalToGo <= 0 ? "reached 🎯" : fmtKg(ms.goalToGo) + " to go"; }
 function saveDrink() { lsSet(DRINK_KEY, daily.drink); lsSet(DRINK_COUNTS_KEY, daily.counts); }
@@ -3869,11 +3877,12 @@ function renderWeightChart(days, compact) {
   }
   if (s.mode === "goal" && typeof s.goal === "number") {
     ref += `<line x1="${pl}" x2="${W - pr}" y1="${Y(s.goal)}" y2="${Y(s.goal)}" stroke="${WCOL.goal}" stroke-width="${msOn ? 1.2 : 1.5}" stroke-dasharray="4 4" opacity="${msOn ? 0.5 : 1}"/>`;
+    if (!compact) ref += `<text class="wl-end" x="${W - pr - 2}" y="${Y(s.goal) - 5}" text-anchor="end">🎯</text>`;
   }
   if (ext) ref += `<line x1="${X(t)}" x2="${X(t)}" y1="${pt}" y2="${H - pb}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>`;
   const dots = pts.map(([k, w]) => `<circle cx="${X(k)}" cy="${Y(w)}" r="${compact ? 2.2 : 2.8}" fill="${WCOL.dot}" opacity="0.75"><title>${shortDate(k)}: ${fmtKg(w)} kg</title></circle>`).join("");
   const line = avg.length > 1 ? `<polyline points="${avg.map(([k, v]) => `${X(k)},${Y(v)}`).join(" ")}" fill="none" stroke="${WCOL.avg}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : "";
-  const msLine = msOn ? `<line x1="${pl}" x2="${W - pr}" y1="${Y(msC.m.kg)}" y2="${Y(msC.m.kg)}" stroke="${WCOL.ms}" stroke-width="2" stroke-dasharray="6 4"/>` : "";
+  const msLine = msOn ? `<line x1="${pl}" x2="${W - pr}" y1="${Y(msC.m.kg)}" y2="${Y(msC.m.kg)}" stroke="${WCOL.ms}" stroke-width="2" stroke-dasharray="6 4"/><text class="wl-end" x="${W - pr - 2}" y="${Y(msC.m.kg) - 5}" text-anchor="end">🏁</text>` : "";
   const trend = seg ? `<line x1="${X(seg[0])}" y1="${Y(seg[1])}" x2="${X(seg[2])}" y2="${Y(seg[3])}" stroke="${WCOL.trend}" stroke-width="2" stroke-dasharray="5 4" opacity="0.9"/>` : "";
   let xl = "";
   if (!compact) {
@@ -3892,7 +3901,7 @@ function renderWeightChart(days, compact) {
   if (s.mode === "goal" && typeof s.goal === "number") leg += `<span><i class="dash" style="border-color:${WCOL.goal}"></i>GOAL</span>`;
   if (msOn) leg += `<span><i class="dash" style="border-color:${WCOL.ms}"></i>MILESTONE</span>`;
   if (s.mode === "maintain" && typeof s.baseline === "number") leg += `<span><i class="band" style="background:rgba(163,230,53,0.3)"></i>±${fmtKg(s.band, 1)} BAND</span>`;
-  return svg + `<div class="w-readout" id="wReadout">${wChartPts.length ? "TAP FOR ANY DAY" : ""}</div><div class="w-legend">${leg}</div>`;
+  return svg + `<div class="w-readout" id="wReadout"></div>`;
 }
 let wChartPts = [], wChartW = 440;
 function wReadoutHTML(p, latest) {
@@ -3914,7 +3923,7 @@ function wChartPick(svg, clientX, clientY, scrub) {
   if (!hit) {
     wDrag = false;
     if (hi) hi.style.display = "none";
-    if (out) out.innerHTML = "TAP FOR ANY DAY";
+    if (out) out.innerHTML = "";
     return;
   }
   wDrag = true;
@@ -4199,11 +4208,18 @@ function renderDrinkSettings() {
 function renderWeightView() {
   const ws = weightStatus(), s = daily.wset, r = daily.weightRange;
   const ranges = [[30, "30D"], [90, "90D"], [365, "1Y"]].map(([d, l]) => `<button class="range-btn ${r === d ? "active" : ""}" data-w-range="${d}">${l}</button>`).join("");
+  const wd = ws.weekDelta;
+  const wdCls = wd == null ? "" : wd > 0.05 ? "up" : wd < -0.05 ? "down" : "";
+  const wdTxt = wd == null ? "" : (wd > 0.05 ? "▲" : wd < -0.05 ? "▼" : "") + fmtKg(Math.abs(wd));
   const chartCard = `<div class="dcard">
-    <div class="dcard-h"><span>⚖️ WEIGHT</span><span class="r">${ws.cur ? fmtKg(ws.cur.avg) + " AVG" : ""}${ws.trend ? " · " + fmtSigned(ws.trend.perWeek, 2) + "/WK" : ""}</span></div>
-    <div class="range-toggle">${ranges}</div>
-    ${renderWeightChart(r, false)}
+    <div class="dcard-h"><span>⚖️ WEIGHT</span><div class="range-mini">${ranges}</div></div>
+    <div class="w-hero" style="margin-top:2px">
+      <div class="w-big">${ws.cur ? fmtKg(ws.cur.avg) : "–"}</div>
+      ${wd == null ? "" : `<div class="w-wk ${wdCls}">${wdTxt}<small> THIS WEEK</small></div>`}
+    </div>
+    <div class="w-lbl">7-DAY AVG</div>
     ${renderWeightGauge(ws)}
+    ${renderWeightChart(r, false)}
   </div>`;
 
   const d = daily.weightDate, ex = daily.weights[d];
