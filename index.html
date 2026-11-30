@@ -2321,6 +2321,11 @@ img, svg { -webkit-user-drag: none; }
 .plan-today { min-height: 34px; }
 .plan-add { width: 34px; height: 34px; }
 .dcard-link { padding: 8px 0; margin: -8px 0; }
+.field-grid.prim .input { height: 52px; font-size: 22px; }
+.field-grid.prim .field-label { font-size: 13px; }
+.field-grid.sec .input { height: 40px; font-size: 15px; }
+.field-grid.sec .field-label { font-size: 11px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.field-grid.sec .input::placeholder { font-size: 13px; }
 .h-scroll { max-height: 380px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 12px;
   -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent); mask-image: linear-gradient(180deg, #000 90%, transparent); }
 .w-hero { display: flex; align-items: baseline; gap: 12px; margin-top: 14px; }
@@ -2603,7 +2608,7 @@ const DISCIPLINE_CONFIG = {
     fields: [
       { key: "duration", label: "Duration (min)", type: "number", step: "0.1" },
       { key: "distance", label: "Distance (km)", type: "number", step: "0.1" },
-      { key: "pace", label: "Avg Pace (min/km)", type: "text", placeholder: "auto-calculated, or e.g. 5:30" },
+      { key: "pace", label: "Avg Pace (min/km)", type: "text", placeholder: "auto or 5:30" },
       { key: "calories", label: "Calories", type: "number" },
     ],
   },
@@ -2624,7 +2629,7 @@ const DISCIPLINE_CONFIG = {
         fields: [
           { key: "duration", label: "Duration (min)", type: "number", step: "0.1" },
           { key: "distance", label: "Distance (km)", type: "number", step: "0.1" },
-          { key: "avgSplit", label: "Avg Split (/500m)", type: "text", placeholder: "auto-calculated, or e.g. 1:52" },
+          { key: "avgSplit", label: "Avg Split (/500m)", type: "text", placeholder: "auto or 1:52" },
           { key: "calories", label: "Calories", type: "number" },
         ],
       },
@@ -2717,7 +2722,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "4.5";
+const APP_VERSION = "4.6";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5341,15 +5346,16 @@ function renderLog() {
     ${renderTodaysPlan(state.date)}
     ${renderStepsRow(state.date)}
 
-    <div class="field-grid cols-${(n => n === 3 ? 3 : n === 1 ? 1 : 2)(activeFields.filter(f => f.type === "number").length)}">${(() => { const nums = activeFields.filter(f => f.type === "number"); const lastOdd = nums.length % 2 && nums.length !== 3 ? nums[nums.length - 1] : null; return activeFields.map(f => {
+    ${(() => {
+      // Duration + distance first and biggest (logged on the move); pace, calories etc. smaller underneath.
+      const field = (f, wide) => {
       const isNumber = f.type === "number";
       const allowsDecimal = isNumber && !!f.step;
       const actualType = isNumber ? "text" : f.type;
       const inputmode = isNumber ? (allowsDecimal ? "decimal" : "numeric") : "";
       const pattern = allowsDecimal ? `pattern="[0-9]*[.,]?[0-9]*"` : (isNumber ? `pattern="[0-9]*"` : "");
-      const wide = !isNumber || f === lastOdd;
       return `
-      <div class="field${wide ? " wide" : ""}">
+      <div class="field">
         <label class="field-label" for="field-${f.key}">${f.label.toUpperCase()}</label>
         <input id="field-${f.key}" class="input" type="${actualType}"
           ${inputmode ? `inputmode="${inputmode}"` : ""}
@@ -5361,7 +5367,16 @@ function renderLog() {
         ${renderComputedHint(f.key)}
       </div>
       `;
-    }).join(""); })()}</div>
+      };
+      const isPrim = f => f.key === "duration" || f.key === "distance";
+      const isLong = f => !isPrim(f) && f.type !== "number" && !/pace|split/i.test(f.key);
+      const prim = activeFields.filter(isPrim), long = activeFields.filter(isLong);
+      const sec = activeFields.filter(f => !isPrim(f) && !isLong(f));
+      const cols = n => Math.min(Math.max(n, 1), 3);
+      return (prim.length ? `<div class="field-grid prim cols-${cols(prim.length)}">${prim.map(f => field(f)).join("")}</div>` : "")
+        + long.map(f => `<div class="field-grid cols-1">${field(f)}</div>`).join("")
+        + (sec.length ? `<div class="field-grid sec cols-${cols(sec.length)}">${sec.map(f => field(f)).join("")}</div>` : "");
+    })()}
 
     <button class="save-btn ${state.saved ? "saved" : ""}" id="saveBtn"
       style="background:${state.saved ? "" : cfg.color};">
