@@ -2298,6 +2298,29 @@ img, svg { -webkit-user-drag: none; }
 .drink-btn { flex-direction: row; justify-content: center; align-items: baseline; gap: 6px; padding: 10px 4px; }
 .mcol { gap: 3px; }
 .mchart { padding-bottom: 0; }
+/* ---- v4.5 sizing: equal inputs, comfortable tap targets ---- */
+.input, #dateInput, #wDateInput, #wDateKg, #wTodayInput, #tdQuickInput { height: 44px; box-sizing: border-box; }
+.date-row { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.date-nav { height: 44px; }
+.w-save { height: 44px; padding-top: 0; padding-bottom: 0; }
+.field-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; gap: 0 8px; }
+.field-grid.cols-1 { grid-template-columns: 1fr; }
+.field-grid.cols-3 .field-label { font-size: 11px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.discipline-btn { padding: 12px 6px; }
+.discipline-btn .icon { font-size: 20px; }
+.discipline-btn .label { font-size: 15px; }
+.launch-btn { padding-top: 7px; padding-bottom: 7px; }
+.header .tab { padding: 12px 0 10px; }
+.header .menu-btn { padding: 10px 10px; margin: -10px -8px; }
+.date-input-wrap .input { height: 44px; min-height: 0; padding-top: 0; padding-bottom: 0; line-height: 42px; }
+.range-btn { padding: 9px 4px; }
+.period-step { min-height: 36px; }
+.drink-num { padding: 8px 0; }
+.drink-btn { padding: 9px 4px; }
+.mbar { height: 64px; }
+.plan-today { min-height: 34px; }
+.plan-add { width: 34px; height: 34px; }
+.dcard-link { padding: 8px 0; margin: -8px 0; }
 .h-scroll { max-height: 380px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 12px;
   -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent); mask-image: linear-gradient(180deg, #000 90%, transparent); }
 .w-hero { display: flex; align-items: baseline; gap: 12px; margin-top: 14px; }
@@ -2694,7 +2717,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "4.4";
+const APP_VERSION = "4.5";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5318,7 +5341,7 @@ function renderLog() {
     ${renderTodaysPlan(state.date)}
     ${renderStepsRow(state.date)}
 
-    <div class="field-grid">${(() => { const nums = activeFields.filter(f => f.type === "number"); const lastOdd = nums.length % 2 ? nums[nums.length - 1] : null; return activeFields.map(f => {
+    <div class="field-grid cols-${(n => n === 3 ? 3 : n === 1 ? 1 : 2)(activeFields.filter(f => f.type === "number").length)}">${(() => { const nums = activeFields.filter(f => f.type === "number"); const lastOdd = nums.length % 2 && nums.length !== 3 ? nums[nums.length - 1] : null; return activeFields.map(f => {
       const isNumber = f.type === "number";
       const allowsDecimal = isNumber && !!f.step;
       const actualType = isNumber ? "text" : f.type;
