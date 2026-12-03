@@ -2728,7 +2728,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "4.7";
+const APP_VERSION = "4.8";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -3886,7 +3886,17 @@ function renderWeightChart(days, compact) {
   const trend = seg ? `<line x1="${X(seg[0])}" y1="${Y(seg[1])}" x2="${X(seg[2])}" y2="${Y(seg[3])}" stroke="${WCOL.trend}" stroke-width="2" stroke-dasharray="5 4" opacity="0.9"/>` : "";
   let xl = "";
   if (!compact) {
-    [from, t].forEach((d, i) => { xl += ` <text class="wt" x="${X(d)}" y="${H - 4}" text-anchor="${i ? "middle" : "start"}">${shortDate(d)}</text>`; });
+    // One tick per week (Mondays), thinned out on long ranges so labels never crowd
+    const mondays = [];
+    let d = from; while (parseLocalISO(d).getDay() !== 1) d = addDaysISO(d, 1);
+    for (; d <= end; d = addDaysISO(d, 7)) mondays.push(d);
+    const every = Math.max(1, Math.ceil(mondays.length / 7));
+    mondays.filter((_, i) => i % every === 0).forEach(d => {
+      const x = X(d);
+      if (x < pl + 14 || x > W - pr - 14) return;
+      xl += `<line x1="${x}" x2="${x}" y1="${pt}" y2="${H - pb}" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>`
+        + ` <text class="wt" x="${x}" y="${H - 4}" text-anchor="middle">${shortDate(d)}</text>`;
+    });
   }
   let lab = "";
   if (!compact) {
