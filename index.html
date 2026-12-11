@@ -2728,7 +2728,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "4.8";
+const APP_VERSION = "4.9";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -3838,12 +3838,17 @@ function renderWeightChart(days, compact) {
   const pts = Object.keys(daily.weights).filter(k => k >= from && k <= t).sort().map(k => [k, daily.weights[k]]);
   if (!pts.length) return compact ? "" : `<div class="w-empty">Log a weigh-in to start the chart</div>`;
   const avg = pts.map(([k]) => [k, weightAvg(k).avg]);
-  const tr = weightTrend(t);
-  const ext = compact || !tr ? 0 : 14;                // project the trend 2 weeks ahead
-  const end = addDaysISO(t, ext);
+  // Trend: last 28 days; if that's too thin, look back up to 90 days and show it fainter (rough).
+  let tr = weightTrend(t), trRough = false;
+  if (!tr && !compact) { tr = weightTrend(t, 56) || weightTrend(t, 90); trRough = !!tr; }
   // Milestone: a flat line at its target weight (the main line); the goal stays as a fainter line
   const msC = msStatus(weightStatus());
   const msOn = !!(msC && msC.ready && !msC.hit);
+  // Right edge: the milestone date when one is set (up to 90 days out), otherwise 2 weeks ahead.
+  const end = compact ? t : msOn && msC.m.date > t && daysBetweenISO(t, msC.m.date) <= 90
+    ? (daysBetweenISO(t, msC.m.date) < 7 ? addDaysISO(t, 7) : msC.m.date)   // at least a week ahead so the trend reads
+    : addDaysISO(t, 14);
+  const ext = daysBetweenISO(t, end);
   const W = 440, H = compact ? 130 : 230, pl = 38, pr = 8, pt = 8, pb = compact ? 6 : 24;
   const total = Math.max(1, daysBetweenISO(from, end));
   const X = d => pl + daysBetweenISO(from, d) / total * (W - pl - pr);
@@ -3856,7 +3861,7 @@ function renderWeightChart(days, compact) {
     const x0 = tr.startISO < from ? from : tr.startISO;
     const f = d => tr.a + tr.b * daysBetweenISO(tr.startISO, d);
     seg = [x0, f(x0), end, f(end)];
-    ys.push(seg[1], seg[3]);
+    ys.push(seg[1]);                                   // the far end is clipped to the chart, not stretched to fit
   }
   if (msOn) ys.push(msC.m.kg);
   let lo = Math.min(...ys), hi = Math.max(...ys);
@@ -3883,7 +3888,7 @@ function renderWeightChart(days, compact) {
   const dots = pts.map(([k, w]) => `<circle cx="${X(k)}" cy="${Y(w)}" r="${compact ? 2.2 : 2.8}" fill="${WCOL.dot}" opacity="0.75"><title>${shortDate(k)}: ${fmtKg(w)} kg</title></circle>`).join("");
   const line = avg.length > 1 ? `<polyline points="${avg.map(([k, v]) => `${X(k)},${Y(v)}`).join(" ")}" fill="none" stroke="${WCOL.avg}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : "";
   const msLine = msOn ? `<line x1="${pl}" x2="${W - pr}" y1="${Y(msC.m.kg)}" y2="${Y(msC.m.kg)}" stroke="${WCOL.ms}" stroke-width="2" stroke-dasharray="6 4"/><text class="wl-end" x="${W - pr - 2}" y="${Y(msC.m.kg) - 5}" text-anchor="end">🏁</text>` : "";
-  const trend = seg ? `<line x1="${X(seg[0])}" y1="${Y(seg[1])}" x2="${X(seg[2])}" y2="${Y(seg[3])}" stroke="${WCOL.trend}" stroke-width="2" stroke-dasharray="5 4" opacity="0.9"/>` : "";
+  const trend = seg ? `<defs><clipPath id="wPlot${compact ? "c" : ""}"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}"/></clipPath></defs><line clip-path="url(#wPlot${compact ? "c" : ""})" x1="${X(seg[0])}" y1="${Y(seg[1])}" x2="${X(seg[2])}" y2="${Y(seg[3])}" stroke="${WCOL.trend}" stroke-width="2" stroke-dasharray="5 4" opacity="${trRough ? 0.45 : 0.9}"/>` : "";
   let xl = "";
   if (!compact) {
     // One tick per week (Mondays), thinned out on long ranges so labels never crowd
