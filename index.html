@@ -2728,7 +2728,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.0";
+const APP_VERSION = "5.1";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -3671,13 +3671,19 @@ function round2(v) { return Math.round(v * 100) / 100; }
 
 // ---- weight maths ----
 // Mean of weigh-ins in the 7 days ending on `iso` (inclusive).
+// Average of the last 7 weigh-ins up to `iso`, looking back no more than 14 days.
+// Missed days don't move it; after a long break it restarts from new readings.
 function weightAvg(iso) {
-  const v = [];
-  for (let i = 0; i < 7; i++) {
-    const w = daily.weights[addDaysISO(iso, -i)];
-    if (typeof w === "number") v.push(w);
+  const v = []; let last = null;
+  for (let i = 0; i < 14 && v.length < 7; i++) {
+    const d = addDaysISO(iso, -i), w = daily.weights[d];
+    if (typeof w === "number") { v.push(w); if (!last) last = d; }
   }
-  return v.length ? { avg: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null;
+  return v.length ? { avg: v.reduce((a, b) => a + b, 0) / v.length, n: v.length, last } : null;
+}
+function asOfTag(cur) {
+  if (!cur || !cur.last || daysBetweenISO(cur.last, todayISO()) <= 2) return "";
+  return ` · AS OF ${parseLocalISO(cur.last).toLocaleDateString("en-AU", { weekday: "short" }).toUpperCase()}`;
 }
 // Least-squares line through weigh-ins in the window ending on `endISO`.
 // x = days since window start. Needs 8+ weigh-ins spanning 14+ days.
@@ -3974,7 +3980,7 @@ function renderTodayWeightCard() {
       <div class="w-big">${ws.cur ? fmtKg(ws.cur.avg) : "–"}</div>
       ${wd == null ? "" : `<div class="w-wk ${dCls}">${dTxt}<small> THIS WEEK</small></div>`}
     </div>
-    <div class="w-lbl">7-DAY AVG${ws.cur && ws.cur.n < 7 ? ` · ${ws.cur.n}/7` : ""}</div>
+    <div class="w-lbl">7-DAY AVG${asOfTag(ws.cur)}</div>
     ${renderTodayGauge(ws)}
   </div>`;
 }
@@ -4237,7 +4243,7 @@ function renderWeightView() {
       <div class="w-big">${ws.cur ? fmtKg(ws.cur.avg) : "–"}</div>
       ${wd == null ? "" : `<div class="w-wk ${wdCls}">${wdTxt}<small> THIS WEEK</small></div>`}
     </div>
-    <div class="w-lbl">7-DAY AVG</div>
+    <div class="w-lbl">7-DAY AVG${asOfTag(ws.cur)}</div>
     ${renderWeightGauge(ws)}
     ${renderWeightChart(r, false)}
   </div>`;
