@@ -2728,7 +2728,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "4.9";
+const APP_VERSION = "5.0";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -3603,7 +3603,7 @@ function msStatus(ws) {
   const ok = typeof m.kg === "number" && typeof m.fromKg === "number" && m.date && m.fromDate;
   const out = { m, ready: ok && !!ws.cur };
   if (!out.ready) return out;
-  const t = todayISO(), cur = ws.cur.avg, dir = m.fromKg >= m.kg ? 1 : -1;
+  const t = ws.anchor || todayISO(), cur = ws.cur.avg, dir = m.fromKg >= m.kg ? 1 : -1;
   out.toGo = (cur - m.kg) * dir;
   out.progress = m.fromKg === m.kg ? 1 : Math.max(0, Math.min(1, (m.fromKg - cur) / (m.fromKg - m.kg)));
   out.hit = !!m.hitDate;
@@ -3696,12 +3696,17 @@ function weightTrend(endISO, windowDays = 28) {
   const b = sxx ? sxy / sxx : 0;
   return { a: my - b * mx, b, perWeek: b * 7, startISO, n };
 }
+// The 7-day average holds still until today's weigh-in: before you weigh in it's
+// the average to yesterday, so it doesn't drift just because a day rolled over.
+function weightAnchor() { const t = todayISO(); return daily.weights[t] != null ? t : addDaysISO(t, -1); }
+function curWeightAvg() { return weightAvg(weightAnchor()); }
 function firstWeightDate() { const k = Object.keys(daily.weights).sort(); return k[0] || null; }
 
 function weightStatus() {
   const s = daily.wset, t = todayISO();
-  const cur = weightAvg(t), prev = weightAvg(addDaysISO(t, -7));
-  const out = { mode: s.mode, cur, prev, trend: weightTrend(t), state: "ok" };
+  const anchor = weightAnchor();
+  const cur = weightAvg(anchor), prev = weightAvg(addDaysISO(anchor, -7));
+  const out = { mode: s.mode, cur, prev, anchor, trend: weightTrend(t), state: "ok" };
   out.weekDelta = cur && prev ? cur.avg - prev.avg : null;
 
   if (s.mode === "maintain" && typeof s.baseline === "number") {
@@ -4345,7 +4350,7 @@ function attachDailyHandlers() {
 
   // weight: mode + settings
   on("[data-w-mode]", "click", el => {
-    const s = daily.wset, cur = weightAvg(todayISO()), latest = firstWeightDate() ? daily.weights[Object.keys(daily.weights).sort().pop()] : null;
+    const s = daily.wset, cur = curWeightAvg(), latest = firstWeightDate() ? daily.weights[Object.keys(daily.weights).sort().pop()] : null;
     const now = cur ? round2(cur.avg) : latest;
     s.mode = el.dataset.wMode;
     if (s.mode === "goal" && s.start == null && now != null) s.start = now;
@@ -4363,7 +4368,7 @@ function attachDailyHandlers() {
     saveWeightSettings(); updateWeightBadge(); render();
   });
   on("[data-ms-toggle]", "click", () => {
-    const s = daily.wset, cur = weightAvg(todayISO());
+    const s = daily.wset, cur = curWeightAvg();
     const m = s.ms = Object.assign({ on: false, kg: null, date: null, fromKg: null, fromDate: null, hitDate: null }, s.ms || {});
     m.on = !m.on;
     if (m.on && m.fromKg == null && cur) { m.fromKg = round2(cur.avg); m.fromDate = todayISO(); }
@@ -4383,20 +4388,20 @@ function attachDailyHandlers() {
     saveWeightSettings(); checkMsHit(false); render();
   });
   on("[data-ms-next]", "click", () => {
-    const m = daily.wset.ms, cur = weightAvg(todayISO()); if (!m) return;
+    const m = daily.wset.ms, cur = curWeightAvg(); if (!m) return;
     Object.assign(m, { kg: null, date: null, hitDate: null, fromKg: cur ? round2(cur.avg) : m.kg, fromDate: todayISO() });
     saveWeightSettings(); state.view = "weight"; daily.wsOpen = true; render();
     showToast("Enter the next milestone in settings below");
     setTimeout(() => document.querySelector('[data-ms-set="kg"]')?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
   });
   on("[data-w-baseline-now]", "click", () => {
-    const cur = weightAvg(todayISO()); if (!cur) return;
+    const cur = curWeightAvg(); if (!cur) return;
     Object.assign(daily.wset, { baseline: round2(cur.avg), baselineDate: todayISO() });
     saveWeightSettings(); updateWeightBadge(); render(); showToast(`Baseline ${fmtKg(cur.avg)} kg`);
   });
   on("[data-w-maintain-now]", "click", (el, e) => {
     e.stopPropagation();
-    const cur = weightAvg(todayISO()); if (!cur) return;
+    const cur = curWeightAvg(); if (!cur) return;
     Object.assign(daily.wset, { mode: "maintain", baseline: round2(cur.avg), baselineDate: todayISO() });
     saveWeightSettings(); updateWeightBadge(); state.view = "weight"; render(); showToast(`Maintaining ${fmtKg(cur.avg)} kg`);
   });
@@ -5219,12 +5224,12 @@ function checkMilestones() {
 
 // ---- bodyweight for calorie maths: Auto (7-day avg) or Manual ----
 function syncBodyweight() {
-  const cur = weightAvg(todayISO());
+  const cur = curWeightAvg();
   const w = state.bwMode !== "manual" && cur ? round1(cur.avg) : (state.bwManual || state.weight || 94);
   if (w !== state.weight) { state.weight = w; saveSettings(); }
 }
 function renderBwEditor() {
-  const cur = weightAvg(todayISO()), auto = state.bwMode !== "manual";
+  const cur = curWeightAvg(), auto = state.bwMode !== "manual";
   const btn = (m, l) => `<button class="range-btn ${(m === "auto") === auto ? "active" : ""}" data-bw-mode="${m}">${l}</button>`;
   const why = auto
     ? (cur ? `Auto uses your 7-day average.` : `No weigh-ins in the last 7 days, so Auto is using your manual weight.`)
