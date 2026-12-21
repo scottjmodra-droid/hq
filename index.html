@@ -2413,6 +2413,14 @@ img, svg { -webkit-user-drag: none; }
     <button class="menu-item" id="closeRestoreBtn" style="color:#666; justify-content:center; margin-top:8px;">Close</button>
   </div>
 </div>
+<div class="workout-sheet" id="ysSheet">
+  <div class="workout-sheet-inner">
+    <div class="menu-handle"></div>
+    <div class="workout-title" id="ysTitle">So far</div>
+    <div id="ysContent"></div>
+    <button class="menu-item" id="closeYsBtn" style="color:#666; justify-content:center; margin-top:8px;">Done</button>
+  </div>
+</div>
 <div class="workout-sheet" id="extraSheet">
   <div class="workout-sheet-inner">
     <div class="menu-handle"></div>
@@ -2732,7 +2740,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.2";
+const APP_VERSION = "5.3";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -4321,7 +4329,9 @@ function renderTrainSubtabs() {
   </div>${state.view === "log" ? `<div class="launch-row">
     <button class="launch-btn" id="openWorkouts"><span class="ll">WORKOUT</span><span class="lc">›</span></button>
     <button class="launch-btn" id="openStretch"><span class="ll">STRETCH</span><span class="lc">›</span></button>
-  </div>` : ""}`;
+  </div>` : `<div class="launch-row">
+    <button class="launch-btn" id="openYearSoFar"><span class="ll">🏆 ${ymYear()} SO FAR</span><span class="lc">›</span></button>
+  </div>`}`;
 }
 function renderMainView() {
   switch (state.view) {
@@ -5586,14 +5596,14 @@ function renderYearSoFar() {
   rows.push(`<div class="ys-row"><span>⏱️ HOURS</span><b>${fmtKg(hrs, 1)}</b><span class="ys-next">${nh ? "→ " + nh : "✓ ALL DONE"}</span></div>`);
   const ns = YM_SESS.find(n => n > t.allN);
   rows.push(`<div class="ys-row"><span>🏅 SESSIONS</span><b>${t.allN}</b><span class="ys-next">${ns ? "→ " + ns : "✓ ALL DONE"}</span></div>`);
-  return `<div class="dcard ys-card"><div class="dcard-h"><span>${year} SO FAR</span>${year < YM_FIRST_YEAR ? `<span class="r">MILESTONES FROM 1 JAN</span>` : ""}</div>${rows.join("")}</div>`;
+  return `${year < YM_FIRST_YEAR ? `<div class="workout-card-note" style="color:#9684b8;margin-bottom:10px;">Milestone pop-ups start 1 Jan ${YM_FIRST_YEAR}.</div>` : ""}<div class="ys-card">${rows.join("")}</div>`;
 }
 function renderHistory() {
   const r = state.historyRange;
   const period = periodBounds(r, state.historyOffset);
   const showNav = r === "week" || r === "month" || r === "annual";
   const badgeText = r === "week" ? "THIS WEEK" : r === "month" ? "THIS MONTH" : "THIS YEAR";
-  return renderYearSoFar() + `
+  return `
     <div class="range-toggle" role="tablist">
       <button class="range-btn ${r === "week" ? "active" : ""}" data-range="week">WEEK</button>
       <button class="range-btn ${r === "month" ? "active" : ""}" data-range="month">MONTH</button>
@@ -7529,6 +7539,16 @@ function setupMenu() {
     sheet.classList.remove("open"); render();
     showToast(nick() ? `Hey ${nick()} 👋` : "Nickname off");
   });
+  const ysSheet = document.getElementById("ysSheet");
+  document.getElementById("app").addEventListener("click", e => {
+    if (!e.target.closest("#openYearSoFar")) return;
+    document.getElementById("ysTitle").textContent = `🏆 ${ymYear()} so far`;
+    document.getElementById("ysContent").innerHTML = renderYearSoFar();
+    ysSheet.classList.add("open");
+  });
+  document.getElementById("closeYsBtn").addEventListener("click", () => ysSheet.classList.remove("open"));
+  ysSheet.addEventListener("click", e => { if (e.target === ysSheet) ysSheet.classList.remove("open"); });
+  attachSheetSwipe(ysSheet, ysSheet.querySelector(".workout-sheet-inner"));
   const xSheet = document.getElementById("extraSheet"), xBox = document.getElementById("extraContent");
   document.getElementById("app").addEventListener("click", e => {
     const stb = e.target.closest("[data-steps-toggle]");
