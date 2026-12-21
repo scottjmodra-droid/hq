@@ -2324,6 +2324,7 @@ img, svg { -webkit-user-drag: none; }
 .ys-row { display: grid; grid-template-columns: 1fr auto 70px; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; color: #d4baeb; letter-spacing: 0.5px; }
 .ys-row:last-child { border-bottom: 0; }
 .ys-row b { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 1px; color: #fff; font-weight: 400; }
+.train-sub .ys-btn { flex: 0 0 48px; font-size: 18px; padding-left: 0; padding-right: 0; }
 .ys-next { text-align: right; color: #9684b8; font-size: 12px; }
 .range-mini { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
 .range-mini .range-btn { flex: 0 0 auto; padding: 6px 10px; font-size: 12px; }
@@ -2740,7 +2741,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.3";
+const APP_VERSION = "5.4";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -4326,12 +4327,11 @@ function renderTrainSubtabs() {
   return `<div class="range-toggle train-sub">
     <button class="range-btn ${state.view === "log" ? "active" : ""}" data-view="log">LOG</button>
     <button class="range-btn ${state.view === "history" ? "active" : ""}" data-view="history">HISTORY</button>
+    <button class="range-btn ys-btn" id="openYearSoFar" aria-label="${ymYear()} so far">🏆</button>
   </div>${state.view === "log" ? `<div class="launch-row">
     <button class="launch-btn" id="openWorkouts"><span class="ll">WORKOUT</span><span class="lc">›</span></button>
     <button class="launch-btn" id="openStretch"><span class="ll">STRETCH</span><span class="lc">›</span></button>
-  </div>` : `<div class="launch-row">
-    <button class="launch-btn" id="openYearSoFar"><span class="ll">🏆 ${ymYear()} SO FAR</span><span class="lc">›</span></button>
-  </div>`}`;
+  </div>` : ""}`;
 }
 function renderMainView() {
   switch (state.view) {
