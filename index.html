@@ -2325,6 +2325,36 @@ img, svg { -webkit-user-drag: none; }
 .ys-row:last-child { border-bottom: 0; }
 .ys-row b { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 1px; color: #fff; font-weight: 400; }
 .train-sub .ys-btn { flex: 0 0 48px; font-size: 18px; padding-left: 0; padding-right: 0; }
+.train-sub .ys-btn { box-shadow: inset 0 0 0 1.5px rgba(232,248,74,0.55); border-radius: 10px; margin-left: 4px; }
+.wr-banner { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px; padding: 12px 16px; border: 0; border-radius: 14px;
+  background: linear-gradient(100deg, #8b5cf6, #f43f5e 55%, #fb923c); color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; box-shadow: 0 6px 20px -6px rgba(244,63,94,0.6); }
+.wr-go { font-size: 24px; }
+.wrapped { position: fixed; inset: 0; z-index: 600; display: none; }
+.wrapped.open { display: block; }
+.wr-card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 70px 28px 50px;
+  background: radial-gradient(ellipse at top, color-mix(in srgb, var(--wbg) 85%, #fff 15%) 0%, var(--wbg) 45%, color-mix(in srgb, var(--wbg) 55%, #1a0633 45%) 100%); color: var(--wink);
+  animation: wrIn .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes wrIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.wr-emoji { font-size: 64px; margin-bottom: 10px; animation: wrPop .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes wrPop { from { transform: scale(.3); } to { transform: none; } }
+.wr-kick { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; opacity: .85; }
+.wr-big { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 22vw, 120px); line-height: .9; letter-spacing: 1px; margin-top: 10px; overflow-wrap: normal; word-break: normal; }
+.wr-big.long { font-size: clamp(44px, 13vw, 72px); line-height: 1; }
+.wr-unit { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 4px; opacity: .9; }
+.wr-line { font-size: 18px; line-height: 1.4; max-width: 30ch; margin: 18px auto 0; opacity: .95; }
+.wr-list { width: 100%; max-width: 360px; margin-top: 18px; }
+.wr-li { display: grid; grid-template-columns: 36px 1fr auto; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--wink) 18%, transparent); text-align: left; }
+.wr-li .e { font-size: 22px; } .wr-li .l { font-size: 15px; opacity: .9; }
+.wr-li b { font-family: 'Bebas Neue', sans-serif; font-size: 28px; font-weight: 400; letter-spacing: 1px; }
+.wr-bars { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; right: 12px; display: flex; gap: 4px; z-index: 2; }
+.wr-bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.3); }
+.wr-bars i.done, .wr-bars i.now { background: #fff; }
+.wr-x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 20px); right: 12px; z-index: 3; width: 44px; height: 44px; border: 0; background: transparent; color: #fff; font-size: 30px; }
+.wr-donut { width: 180px; height: 180px; margin-top: 12px; }
+.wr-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin-top: 10px; font-size: 13px; }
+.wr-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.wr-share { margin-top: 22px; padding: 14px 22px; border: 0; border-radius: 12px; background: #e8f84a; color: #1a0633; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; }
+@media (prefers-reduced-motion: reduce) { .wr-card, .wr-emoji { animation: none; } }
 .ys-next { text-align: right; color: #9684b8; font-size: 12px; }
 .range-mini { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
 .range-mini .range-btn { flex: 0 0 auto; padding: 6px 10px; font-size: 12px; }
@@ -2741,7 +2771,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.4";
+const APP_VERSION = "5.5";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -3972,7 +4002,7 @@ function wChartPick(svg, clientX, clientY, scrub) {
 
 // ---- TODAY ----
 function renderToday() {
-  return renderTodayWeightCard() + renderTodayTrainCard() + renderTodayTodoCard() + renderTodayDrinkCard();
+  return renderWrappedBanner() + renderTodayWeightCard() + renderTodayTrainCard() + renderTodayTodoCard() + renderTodayDrinkCard();
 }
 function renderTodayWeightCard() {
   const ws = weightStatus(), t = todayISO(), s = daily.wset, tw = daily.weights[t];
@@ -4789,6 +4819,7 @@ function attachTodoHandlers() {
     const i = find(el.dataset.tdList, el.dataset.tdCheck); if (!i) return;
     i.completed = !i.completed;
     if (el.dataset.tdList === "week") i.completedAt = i.completed ? Date.now() : null;
+    { const c = lsGet("hq:todo-done", {}) || {}, y = todayISO().slice(0, 4); c[y] = Math.max(0, (c[y] || 0) + (i.completed ? 1 : -1)); lsSet("hq:todo-done", c); }
     saveTodo(); render();
   });
   on("[data-td-day]", "change", el => { const i = find("week", el.dataset.tdDay); if (i) { i.day = el.value; saveTodo(); render(); } });
@@ -5585,6 +5616,190 @@ function renderRpePreview(cfg) {
   `;
 }
 
+// ===================== HQ WRAPPED =====================
+// Story mode, from 25 Dec to end of Jan, rebuilt live from HQ's own data each time it opens.
+function wrappedYear() { const t = todayISO(), y = +t.slice(0, 4), md = t.slice(5); return md >= "12-25" ? y : md <= "01-31" ? y - 1 : null; }
+function wrappedOpenable() { return wrappedYear() != null || /[?&]wrapped=1/.test(location.search); }
+function wrappedYearForce() { return wrappedYear() || +todayISO().slice(0, 4); }
+const WR_DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WR_MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function wrNum(n, dp = 0) { return Number(n).toLocaleString("en-AU", { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
+function wrStats(year) {
+  const y = String(year), ss = state.sessions.filter(s => s.date && s.date.slice(0, 4) === y);
+  const t = ymTotals(year), days = [...new Set(ss.map(s => s.date))].sort();
+  const byKindMin = {}; ss.forEach(s => { const k = ymKind(s); byKindMin[k] = (byKindMin[k] || 0) + (parseFloat(s.data?.duration) || 0); });
+  const month = Array(12).fill(0), dow = Array(7).fill(0);
+  ss.forEach(s => { month[+s.date.slice(5, 7) - 1] += parseFloat(s.data?.duration) || 0; dow[parseLocalISO(s.date).getDay()]++; });
+  let best = 0, run = 0, prev = null;
+  days.forEach(d => { run = prev && addDaysISO(prev, 1) === d ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+  const longest = ss.reduce((a, s) => (parseFloat(s.data?.duration) || 0) > (parseFloat(a?.data?.duration) || 0) ? s : a, null);
+  const wk = {}; ss.filter(s => s.data?.type && /strength/i.test(s.discipline)).forEach(s => { const k = String(s.data.type).trim(); wk[k] = (wk[k] || 0) + 1; });
+  const favWorkout = Object.entries(wk).sort((a, b) => b[1] - a[1])[0] || null;
+  // drinks
+  const dk = Object.keys(daily.drink).filter(k => k.slice(0, 4) === y).sort();
+  let dryBest = 0, dr = 0, dp = null;
+  dk.forEach(k => { if (daily.drink[k] === "none") { dr = dp && addDaysISO(dp, 1) === k && daily.drink[dp] === "none" ? dr + 1 : 1; dryBest = Math.max(dryBest, dr); } dp = k; });
+  const half = Math.floor(dk.length / 2), pct = arr => arr.length ? Math.round(arr.filter(k => daily.drink[k] === "none").length / arr.length * 100) : 0;
+  // weight
+  const wks = Object.keys(daily.weights).filter(k => k.slice(0, 4) === y).sort();
+  const w0 = wks.length ? daily.weights[wks[0]] : null, wNow = curWeightAvg();
+  const msHits = (daily.wset.msHistory || []).filter(h => h.hitDate && h.hitDate.slice(0, 4) === y);
+  // steps
+  const sk = Object.keys(stepsLog || {}).filter(k => k.slice(0, 4) === y && stepsHit(k)).sort();
+  let stBest = 0, sr = 0, sp = null; sk.forEach(k => { sr = sp && addDaysISO(sp, 1) === k ? sr + 1 : 1; stBest = Math.max(stBest, sr); sp = k; });
+  return { year, ss, t, days, byKindMin, month, dow, bestStreak: best, longest, favWorkout,
+    drink: { days: dk.length, dry: t.dry, dryBest, first: dk[0], pctA: pct(dk.slice(0, half)), pctB: pct(dk.slice(half)) },
+    weight: { first: wks[0], w0, now: wNow ? wNow.avg : null, msHits },
+    steps: { n: sk.length, best: stBest }, todos: (lsGet("hq:todo-done", {}) || {})[y] || 0 };
+}
+function wrPersonality(S) {
+  const hrs = S.t.allMin / 60, kinds = Object.entries(S.byKindMin).sort((a, b) => b[1] - a[1]);
+  const top = kinds[0], share = top ? top[1] / Math.max(1, S.t.allMin) : 0;
+  const weekend = (S.dow[0] + S.dow[6]) / Math.max(1, S.ss.length);
+  if (S.days.length >= 250) return ["The Consistent Machine", "You just keep turning up. Day after day after day."];
+  if (S.bestStreak >= 21) return ["The Streak Keeper", `${S.bestStreak} days in a row at your best. Rest days fear you.`];
+  if (top && share >= 0.4) {
+    const p = { Run: ["The Road Runner", "Footpaths, trails, treadmills. If it's flat, you've run it."], Swim: ["The Fish", "More time in the water than some fish."],
+      Strength: ["The Lifter", "Heavy things exist to be picked up."], Walk: ["The Wanderer", "Every street, every suburb, every step."],
+      Mind: ["The Zen Master", "Strong, bendy and annoyingly calm."], Cycle: ["The Wheel Deal", "Two wheels, zero excuses."] }[top[0]];
+    if (p) return p;
+  }
+  if (weekend >= 0.4) return ["The Weekend Warrior", "Saturdays and Sundays are for sweating."];
+  return ["The All-Rounder", "A bit of everything, and plenty of it."];
+}
+function wrCards(S) {
+  const C = [], n = nick(), Y = S.year, c = k => (DISCIPLINE_CONFIG[k] || {}).color || "#8b5cf6";
+  const hrs = S.t.allMin / 60;
+  C.push({ bg: "#8b5cf6", emoji: "🎁", kick: `HQ WRAPPED ${Y}`, big: n ? n.toUpperCase() : "YOUR YEAR", line: n ? "Your year, in numbers. Tap to start." : "Tap to start." });
+  if (S.days.length) C.push({ bg: "#e8f84a", ink: "#1a0633", emoji: "📅", kick: `IN ${Y} YOU TRAINED ON`, big: wrNum(S.days.length), unit: "DAYS", line: `That's ${Math.round(S.days.length / 3.65)}% of the year.` });
+  if (hrs >= 1) C.push({ bg: "#38bdf8", emoji: "⏱️", kick: "TIME PUT IN", big: wrNum(hrs), unit: "HOURS", line: `Across ${wrNum(S.ss.length)} sessions. That's ${wrNum(hrs / 38, 1)} full work weeks of sweat.` });
+  const run = S.t.km.Run || 0;
+  if (run >= 1) C.push({ bg: c("Run"), emoji: "🏃", kick: run >= 1000 ? "WELCOME TO THE" : "YOU RAN", big: run >= 1000 ? "1,000 KM CLUB" : wrNum(run, 0), unit: run >= 1000 ? "" : "KM",
+    line: run >= 1000 ? `${wrNum(run, 0)} km this year. Melbourne to Sydney and then some.` : run >= 880 ? "Further than Melbourne to Sydney." : run >= 42.2 ? `That's ${wrNum(run / 42.195, 1)} marathons.` : "Every kilometre counts." });
+  const swim = S.t.km.Swim || 0;
+  if (swim >= 1) C.push({ bg: c("Swim"), emoji: "🏊", kick: "YOU SWAM", big: wrNum(swim, swim >= 100 ? 0 : 1), unit: "KM", line: swim >= 34 ? `That's the English Channel ${wrNum(swim / 34, 1)} times.` : `That's ${wrNum(swim * 40)} lengths of a 25 m pool.` });
+  const walk = S.t.km.Walk || 0;
+  if (walk >= 5) C.push({ bg: c("Walk") || "#a3e635", emoji: "🚶", kick: "YOU WALKED", big: wrNum(walk, 0), unit: "KM", line: walk >= 880 ? "Further than Melbourne to Sydney." : `About ${wrNum(walk * 1300)} steps of it.` });
+  if ((S.t.km.Cycle || 0) >= 5) C.push({ bg: c("Cycle"), emoji: "🚴", kick: "YOU RODE", big: wrNum(S.t.km.Cycle, 0), unit: "KM", line: "Tour de You." });
+  const kinds = Object.entries(S.byKindMin).filter(([, m]) => m > 0).sort((a, b) => b[1] - a[1]);
+  if (kinds.length > 1) C.push({ bg: "#1f0a3d", emoji: "🍩", kick: "YOUR MIX", big: (kinds[0][0] === "Mind" ? "PILATES/YOGA" : kinds[0][0].toUpperCase()), unit: "", line: `Your number one, at ${Math.round(kinds[0][1] / S.t.allMin * 100)}% of your time.`, donut: kinds });
+  const b = S.t.best, pbs = [];
+  if (b.RunDist) pbs.push(["🏃", "Longest run", wrNum(b.RunDist.v, 1) + " km"]);
+  if (b.SwimDist) pbs.push(["🏊", "Longest swim", wrNum(b.SwimDist.v, 1) + " km"]);
+  if (b.RunPace) pbs.push(["⚡", "Fastest 5 km+ pace", Math.floor(b.RunPace.v) + ":" + String(Math.round((b.RunPace.v % 1) * 60)).padStart(2, "0") + " /km"]);
+  if (S.longest) pbs.push(["⏳", "Longest session", wrNum(parseFloat(S.longest.data.duration)) + " min " + (S.longest.discipline || "").toLowerCase()]);
+  if (pbs.length) C.push({ bg: "#fb923c", emoji: "🏅", kick: "PERSONAL BESTS", list: pbs });
+  if (S.ss.length >= 10) {
+    const bm = S.month.indexOf(Math.max(...S.month)), bd = S.dow.indexOf(Math.max(...S.dow));
+    C.push({ bg: "#f43f5e", emoji: "📈", kick: "YOUR RHYTHM", list: [["🗓️", "Biggest month", `${WR_MON[bm]} · ${wrNum(S.month[bm] / 60)} h`], ["📆", "Favourite day", WR_DAY[bd]], ["🔥", "Longest streak", `${S.bestStreak} days in a row`]] });
+  }
+  if (S.ss.length >= 10) { const [title, line] = wrPersonality(S); C.push({ bg: "#a855f7", emoji: "🧬", kick: "YOUR TRAINING PERSONALITY", big: title.toUpperCase(), line }); }
+  if (S.drink.dry >= 1) {
+    const better = S.drink.pctB > S.drink.pctA + 2;
+    C.push({ bg: DRINK_COLORS.none, ink: "#1a0633", emoji: "💧", kick: "DRY DAYS", big: wrNum(S.drink.dry), unit: "DAYS",
+      line: `Best run: ${S.drink.dryBest} in a row.${better ? ` And the second half of the year beat the first, ${S.drink.pctB}% vs ${S.drink.pctA}% dry.` : ""}${S.drink.first && S.drink.first > Y + "-01-15" ? ` (Since ${shortDate(S.drink.first)}.)` : ""}` });
+  }
+  if (S.weight.w0 != null && S.weight.now != null && S.weight.w0 - S.weight.now >= 0.5) {
+    const lost = S.weight.w0 - S.weight.now, ms = S.weight.msHits;
+    C.push({ bg: "#e8f84a", ink: "#1a0633", emoji: "⚖️", kick: S.weight.first > Y + "-01-15" ? `SINCE ${shortDate(S.weight.first).toUpperCase()}` : "THIS YEAR", big: "−" + wrNum(lost, 1), unit: "KG",
+      line: `${fmtKg(S.weight.w0, 1)} → ${fmtKg(S.weight.now, 1)} kg.${ms.length ? ` Milestone ${fmtKg(ms[ms.length - 1].kg, 0)} smashed on ${shortDate(ms[ms.length - 1].hitDate)}.` : ""}` });
+  }
+  if (stepsSet.on && S.steps.n >= 1) C.push({ bg: STEPS_COL, ink: "#1a0633", emoji: "👟", kick: `DAYS AT ${stepsLabel()} STEPS`, big: wrNum(S.steps.n), unit: "DAYS", line: `Best streak: ${S.steps.best} in a row.` });
+  const odd = [];
+  if (S.favWorkout) odd.push(["🏋️", "Go-to workout", `${S.favWorkout[0]} ×${S.favWorkout[1]}`]);
+  if (S.todos >= 5) odd.push(["✅", "To-dos ticked off", wrNum(S.todos)]);
+  const ext = Object.values(loadExtra()).flat().length; if (ext) odd.push(["➕", "Extra sessions added", wrNum(ext)]);
+  if (odd.length) C.push({ bg: "#4c7dff", emoji: "🎲", kick: "ODDS & ENDS", list: odd });
+  C.push({ bg: "#8b5cf6", emoji: "🏆", kick: `${Y} WRAPPED`, summary: true, line: n ? `What a year, ${n}. Bring on ${Y + 1}.` : `What a year. Bring on ${Y + 1}.` });
+  return C;
+}
+function wrDonut(kinds) {
+  const tot = kinds.reduce((a, [, m]) => a + m, 0); let a0 = -Math.PI / 2, out = "";
+  kinds.forEach(([k, m]) => {
+    const a1 = a0 + (m / tot) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0, R = 80, r = 50;
+    const p = (a, rr) => `${(100 + rr * Math.cos(a)).toFixed(1)},${(100 + rr * Math.sin(a)).toFixed(1)}`;
+    out += `<path d="M${p(a0, R)} A${R},${R} 0 ${large} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${large} 0 ${p(a0, r)} Z" fill="${(DISCIPLINE_CONFIG[k] || {}).color || (k === "Mind" ? "#fb7185" : k === "Walk" ? "#a3e635" : "#8b5cf6")}"/>`;
+    a0 = a1;
+  });
+  const key = kinds.slice(0, 5).map(([k, m]) => `<span><i style="background:${(DISCIPLINE_CONFIG[k] || {}).color || (k === "Mind" ? "#fb7185" : "#a3e635")}"></i>${k === "Mind" ? "Pilates/Yoga" : k} ${Math.round(m / tot * 100)}%</span>`).join("");
+  return `<svg viewBox="0 0 200 200" class="wr-donut">${out}</svg><div class="wr-key">${key}</div>`;
+}
+function wrSummaryRows(S) {
+  const r = [["📅", "Days trained", wrNum(S.days.length)], ["⏱️", "Hours", wrNum(S.t.allMin / 60)]];
+  [["Run", "🏃"], ["Swim", "🏊"], ["Walk", "🚶"], ["Cycle", "🚴"]].forEach(([k, e]) => { if ((S.t.km[k] || 0) >= 5) r.push([e, k + " km", wrNum(S.t.km[k], 0)]); });
+  if (S.drink.dry) r.push(["💧", "Dry days", wrNum(S.drink.dry)]);
+  if (S.weight.w0 != null && S.weight.now != null && S.weight.w0 - S.weight.now >= 0.5) r.push(["⚖️", "Kg down", wrNum(S.weight.w0 - S.weight.now, 1)]);
+  if (stepsSet.on && S.steps.n) r.push(["👟", "Step-goal days", wrNum(S.steps.n)]);
+  return r.slice(0, 7);
+}
+function wrCardHTML(c, S) {
+  const ink = c.ink || "#fff";
+  let body = "";
+  if (c.list) body = `<div class="wr-list">${c.list.map(([e, l, v]) => `<div class="wr-li"><span class="e">${e}</span><span class="l">${escapeHtml(l)}</span><b>${escapeHtml(v)}</b></div>`).join("")}</div>`;
+  else if (c.summary) body = `<div class="wr-list">${wrSummaryRows(S).map(([e, l, v]) => `<div class="wr-li"><span class="e">${e}</span><span class="l">${l}</span><b>${v}</b></div>`).join("")}</div>
+      <p class="wr-line">${escapeHtml(c.line)}</p><button class="wr-share" id="wrShare">SAVE / SHARE IMAGE</button>`;
+  else body = `${c.donut ? wrDonut(c.donut) : ""}<div class="wr-big${String(c.big).length > 9 ? " long" : ""}">${escapeHtml(c.big)}</div>${c.unit ? `<div class="wr-unit">${c.unit}</div>` : ""}<p class="wr-line">${escapeHtml(c.line || "")}</p>`;
+  return `<div class="wr-card" style="--wbg:${c.bg};--wink:${ink}"><div class="wr-emoji">${c.emoji}</div><div class="wr-kick">${escapeHtml(c.kick)}</div>${body}</div>`;
+}
+let wrState = null;
+function openWrapped() {
+  const S = wrStats(wrappedYearForce()), cards = wrCards(S);
+  wrState = { S, cards, i: 0 };
+  let el = document.getElementById("wrapped");
+  if (!el) { el = document.createElement("div"); el.id = "wrapped"; document.body.appendChild(el); }
+  el.className = "wrapped open";
+  el.addEventListener("click", wrClick);
+  let y0 = null;
+  el.ontouchstart = e => { y0 = e.touches[0].clientY; };
+  el.ontouchend = e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) closeWrapped(); y0 = null; };
+  wrRender();
+}
+function closeWrapped() { const el = document.getElementById("wrapped"); if (el) { el.className = "wrapped"; el.innerHTML = ""; el.removeEventListener("click", wrClick); } wrState = null; }
+function wrRender() {
+  const el = document.getElementById("wrapped"); if (!el || !wrState) return;
+  const { cards, i, S } = wrState;
+  el.innerHTML = `<div class="wr-bars">${cards.map((_, k) => `<i class="${k < i ? "done" : k === i ? "now" : ""}"></i>`).join("")}</div>
+    <button class="wr-x" id="wrClose" aria-label="Close">×</button>${wrCardHTML(cards[i], S)}`;
+}
+function wrClick(e) {
+  if (!wrState) return;
+  if (e.target.closest("#wrClose")) { closeWrapped(); return; }
+  if (e.target.closest("#wrShare")) { wrShare(); return; }
+  const left = e.clientX < window.innerWidth * 0.3;
+  if (left) wrState.i = Math.max(0, wrState.i - 1);
+  else if (wrState.i < wrState.cards.length - 1) wrState.i++;
+  else { closeWrapped(); return; }
+  wrRender();
+}
+async function wrShare() {
+  const S = wrState.S, cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+  const g = cv.getContext("2d"), grd = g.createLinearGradient(0, 0, 0, 1920);
+  grd.addColorStop(0, "#4a1480"); grd.addColorStop(1, "#1a0633"); g.fillStyle = grd; g.fillRect(0, 0, 1080, 1920);
+  try { await document.fonts.load("120px 'Bebas Neue'"); } catch (e) {}
+  const F = "'Bebas Neue', Impact, sans-serif";
+  const fit = (txt, px, maxW) => { let sz = px; g.font = `${sz}px ${F}`; while (g.measureText(txt).width > maxW && sz > 30) { sz -= 4; g.font = `${sz}px ${F}`; } };
+  g.fillStyle = "#e8f84a"; g.textAlign = "center"; fit(`${S.year} WRAPPED`, 150, 940); g.fillText(`${S.year} WRAPPED`, 540, 300);
+  g.fillStyle = "#d4baeb"; g.font = `60px ${F}`; g.fillText(nick() ? nick().toUpperCase() + " · HQ" : "HQ", 540, 390);
+  wrSummaryRows(S).forEach(([e, l, v], k) => {
+    const y = 600 + k * 170;
+    g.textAlign = "left"; g.font = "70px system-ui"; g.fillText(e, 120, y);
+    g.fillStyle = "#f0e6ff"; g.font = `64px ${F}`; g.fillText(l.toUpperCase(), 230, y);
+    g.textAlign = "right"; g.fillStyle = "#ffffff"; g.font = `110px ${F}`; g.fillText(v, 960, y + 8);
+    g.fillStyle = "#d4baeb";
+  });
+  const [title] = S.ss.length >= 10 ? wrPersonality(S) : [""];
+  if (title) { g.textAlign = "center"; g.fillStyle = "#e8f84a"; fit(title.toUpperCase(), 76, 940); g.fillText(title.toUpperCase(), 540, 1800); }
+  cv.toBlob(async blob => {
+    const file = new File([blob], `hq-wrapped-${S.year}.png`, { type: "image/png" });
+    try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `HQ Wrapped ${S.year}` }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+  }, "image/png");
+}
+function renderWrappedBanner() {
+  if (!wrappedOpenable()) return "";
+  return `<button class="wr-banner" id="openWrapped"><span>🎁 ${wrappedYearForce()} WRAPPED</span><span class="wr-go">›</span></button>`;
+}
+
 function renderYearSoFar() {
   const year = ymYear(), t = ymTotals(year), rows = [];
   Object.entries(YM_DIST).forEach(([k, c]) => {
@@ -5596,7 +5811,7 @@ function renderYearSoFar() {
   rows.push(`<div class="ys-row"><span>⏱️ HOURS</span><b>${fmtKg(hrs, 1)}</b><span class="ys-next">${nh ? "→ " + nh : "✓ ALL DONE"}</span></div>`);
   const ns = YM_SESS.find(n => n > t.allN);
   rows.push(`<div class="ys-row"><span>🏅 SESSIONS</span><b>${t.allN}</b><span class="ys-next">${ns ? "→ " + ns : "✓ ALL DONE"}</span></div>`);
-  return `${year < YM_FIRST_YEAR ? `<div class="workout-card-note" style="color:#9684b8;margin-bottom:10px;">Milestone pop-ups start 1 Jan ${YM_FIRST_YEAR}.</div>` : ""}<div class="ys-card">${rows.join("")}</div>`;
+  return `${year < YM_FIRST_YEAR ? `<div class="workout-card-note" style="color:#9684b8;margin-bottom:10px;">Milestone pop-ups start 1 Jan ${YM_FIRST_YEAR}.</div>` : ""}<div class="ys-card">${rows.join("")}</div>${wrappedOpenable() ? `<button class="wr-banner" id="openWrapped2" style="margin-top:12px"><span>🎁 ${wrappedYearForce()} WRAPPED</span><span class="wr-go">›</span></button>` : ""}`;
 }
 function renderHistory() {
   const r = state.historyRange;
@@ -7540,6 +7755,9 @@ function setupMenu() {
     showToast(nick() ? `Hey ${nick()} 👋` : "Nickname off");
   });
   const ysSheet = document.getElementById("ysSheet");
+  document.addEventListener("click", e => {
+    if (e.target.closest("#openWrapped, #openWrapped2")) { ysSheet.classList.remove("open"); openWrapped(); }
+  });
   document.getElementById("app").addEventListener("click", e => {
     if (!e.target.closest("#openYearSoFar")) return;
     document.getElementById("ysTitle").textContent = `🏆 ${ymYear()} so far`;
