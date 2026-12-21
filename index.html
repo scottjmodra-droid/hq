@@ -2870,7 +2870,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "6.0";
+const APP_VERSION = "6.1";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5336,8 +5336,32 @@ function ymKind(sx) {
 }
 const WR_KCOL = { Run: "#22c55e", Swim: "#38bdf8", Strength: "#eab308", Walk: "#a3e635", Cycle: "#f59e0b", Row: "#06b6d4", Mind: "#fb7185", Stretch: "#a78bfa", Active: "#f97316", Chilled: "#94a3b8" };
 const WR_KICON = { Run: "🏃", Swim: "🏊", Strength: "🏋️", Walk: "🚶", Cycle: "🚴", Row: "🚣", Mind: "🧘", Stretch: "🤸", Active: "⚡", Chilled: "🌿" };
-function wrCol(k) { return (DISCIPLINE_CONFIG[k] || {}).color || WR_KCOL[k] || "#8b5cf6"; }
-function wrIcon(k) { return (DISCIPLINE_CONFIG[k] || {}).icon || WR_KICON[k] || "•"; }
+// Same colours as the rest of HQ: a kind built from a sub-type (walks under Chilled,
+// rides and rows under Active) takes its parent's colour, in a lighter/darker shade so they stay apart.
+function wrShade(hex, f) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const m = c => Math.round(f > 0 ? c + (255 - c) * f : c * (1 + f));
+  return "#" + [m(r), m(g), m(b)].map(v => v.toString(16).padStart(2, "0")).join("");
+}
+function wrCol(k) {
+  const C = DISCIPLINE_CONFIG;
+  // Walk/Cycle presets only count when switched on; otherwise they come from Chilled/Active
+  if (C[k] && C[k].color && (!["Walk", "Cycle"].includes(k) || DISCIPLINES.includes(k))) return C[k].color;
+  if (k === "Walk" && C.Chilled) return C.Chilled.color;
+  if (k === "Cycle" && C.Active) return wrShade(C.Active.color, 0.4);
+  if (k === "Row" && C.Active) return wrShade(C.Active.color, -0.3);
+  if (k === "Mind") return (C.Pilates || C.Yoga || {}).color || WR_KCOL.Mind;
+  return WR_KCOL[k] || "#8b5cf6";
+}
+function wrIcon(k) {
+  const C = DISCIPLINE_CONFIG;
+  if (C[k] && C[k].icon && (!["Walk", "Cycle"].includes(k) || DISCIPLINES.includes(k))) return C[k].icon;
+  if (k === "Walk") return (C.Chilled?.subTypes?.Walk?.icon) || WR_KICON.Walk;
+  if (k === "Cycle") return (C.Active?.subTypes?.Cycling?.icon) || WR_KICON.Cycle;
+  if (k === "Row") return (C.Active?.subTypes?.Row?.icon) || WR_KICON.Row;
+  if (k === "Mind") return (C.Pilates || C.Yoga || {}).icon || WR_KICON.Mind;
+  return WR_KICON[k] || "";
+}
 function ymTotals(year) {
   const y = String(year), t = { km: {}, min: {}, n: {}, allMin: 0, allN: 0, dry: 0, steps: 0, best: {} };
   state.sessions.forEach(sx => {
@@ -5787,7 +5811,7 @@ function wrCards(S) {
     line: run >= 1000 ? `${wrNum(run, 0)} km. Melbourne to Sydney and then some.` : run >= 880 ? "Further than Melbourne to Sydney." : run >= 42.2 ? `That's ${wrNum(run / 42.195, 1)} marathons.` : "Every kilometre counts." });
   if (swim >= 1) C.push({ type: "waves", bg: "#0e7490", km: swim, kick: "YOU SWAM", big: wrNum(swim, swim >= 100 ? 0 : 1), unit: "KM",
     line: swim >= 34 ? `The English Channel, ${wrNum(swim / 34, 1)} times over.` : `${wrNum(swim * 40)} lengths of a 25 m pool.` });
-  if (walk >= 5) C.push({ type: "plain", bg: "#65a30d", emoji: "🚶", kick: "YOU WALKED", big: wrNum(walk, 0), unit: "KM", line: walk >= 880 ? "Further than Melbourne to Sydney." : `About ${wrNum(walk * 1300)} steps of it.` });
+  if (walk >= 5) C.push({ type: "plain", bg: col("Walk"), emoji: wrIcon("Walk"), kick: "YOU WALKED", big: wrNum(walk, 0), unit: "KM", line: walk >= 880 ? "Further than Melbourne to Sydney." : `About ${wrNum(walk * 1300)} steps of it.` });
   if ((S.t.km.Cycle || 0) >= 5) C.push({ type: "plain", bg: col("Cycle"), emoji: "🚴", kick: "YOU RODE", big: wrNum(S.t.km.Cycle, 0), unit: "KM", line: "Tour de You." });
   const kinds = Object.entries(S.byKindMin).filter(([, m]) => m > 0).sort((a, b) => b[1] - a[1]);
   const raced = ["Run", "Swim", "Walk", "Cycle", "Row"].filter(k => (S.t.km[k] || 0) >= 5);
@@ -5834,8 +5858,8 @@ function wrStrips(S, C) {
       c.strip = [["Avg session", wrNum(S.t.allMin / Math.max(1, ss.length)) + " min"], ["Longest", wrNum(lg) + " min"], ["Per week", wrNum(S.t.allMin / 60 / Math.max(1, elapsed / 7), 1) + " h"]]; }
     if (c.type === "track") c.strip = kmStrip("Run");
     if (c.type === "waves") c.strip = kmStrip("Swim");
-    if (c.type === "plain" && c.emoji === "🚶") c.strip = kmStrip("Walk");
-    if (c.type === "plain" && c.emoji === "🚴") c.strip = kmStrip("Cycle");
+    if (c.type === "plain" && c.kick === "YOU WALKED") c.strip = kmStrip("Walk");
+    if (c.type === "plain" && c.kick === "YOU RODE") c.strip = kmStrip("Cycle");
     if (c.type === "week") { const bm = S.month.indexOf(Math.max(...S.month));
       c.strip = [["Sessions/week", wrNum(ss.length / Math.max(1, elapsed / 7), 1)], ["Biggest month", WR_MON[bm].slice(0, 3)], ["Double days", wrNum(Object.values(ss.reduce((m, x) => (m[x.date] = (m[x.date] || 0) + 1, m), {})).filter(v => v > 1).length)]]; }
     if (c.type === "drinkgrid") { const ks = Object.keys(daily.drink).filter(k => k.slice(0, 4) === Y), dm = {};
