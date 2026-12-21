@@ -2414,6 +2414,31 @@ img, svg { -webkit-user-drag: none; }
 .wr-stickers .st small { font-size: 13px; font-weight: 600; } .wr-stickers .st .l { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; opacity: .8; }
 .wr-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin-top: 12px; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .wr-bars12 i, .wr-track .road i, .wr-seg, .wr-podium .blk, .wr-hbars .r i, .wr-stats .s i, .wr-dgrid i, .wr-stickers .st, .wr-sparkles { animation: none; } .wr-wline .draw { animation: none; stroke-dashoffset: 0; } }
+.wr-card { padding: 64px 24px 40px; }
+.wr-kick { font-size: 26px; }
+.wr-big { font-size: clamp(84px, 30vw, 160px); }
+.wr-big.long { font-size: clamp(50px, 15vw, 84px); }
+.wr-unit { font-size: 36px; }
+.wr-line { font-size: 19px; }
+.wr-emoji { font-size: 76px; } .wr-emoji.sm { font-size: 54px; }
+.wr-dots { max-width: 100%; } .wr-mon { max-width: 100%; }
+.wr-bars12 { height: 230px; }
+.wr-track, .wr-hbars, .wr-podium, .wr-wline, .wr-ends, .wr-stickers, .wr-dgrid, .wr-list { max-width: 100%; }
+.wr-hbars .r { font-size: 19px; grid-template-columns: 46px 1fr 34px; } .wr-hbars .r div { height: 20px; border-radius: 10px; }
+.wr-donut-wrap { width: 270px; height: 270px; }
+.wr-wline { height: 190px; }
+.wr-li b { font-size: 32px; } .wr-li .l { font-size: 16px; }
+.wr-podium .blk em { display: block; font-style: normal; font-size: 11px; opacity: .75; margin-top: 3px; }
+.wr-podium .blk { flex-direction: column; align-items: center; }
+.wr-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 22px; }
+.wr-strip div { background: color-mix(in srgb, var(--wink) 12%, transparent); border-radius: 14px; padding: 12px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.wr-strip b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 24px; letter-spacing: .5px; line-height: 1.05; }
+.wr-strip span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .8; }
+.wr-mixrows { width: 100%; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+.wr-mixrows div { display: grid; grid-template-columns: 10px 1fr auto 44px; gap: 10px; align-items: center; text-align: left; font-size: 15px; }
+.wr-mixrows i { width: 10px; height: 10px; border-radius: 3px; } .wr-mixrows b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 22px; } .wr-mixrows small { text-align: right; opacity: .75; }
+.wr-parade { display: flex; justify-content: center; gap: 10px; margin-top: 26px; font-size: 34px; }
+.wr-parade span { animation: wrPop .5s cubic-bezier(.2,1.6,.4,1) backwards; }
 .wr-share { margin-top: 22px; padding: 14px 22px; border: 0; border-radius: 12px; background: #e8f84a; color: #1a0633; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; }
 @media (prefers-reduced-motion: reduce) { .wr-card, .wr-emoji { animation: none; } }
 .ys-next { text-align: right; color: #9684b8; font-size: 12px; }
@@ -2832,7 +2857,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.8";
+const APP_VERSION = "5.9";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5743,10 +5768,10 @@ function wrCards(S) {
   const kinds = Object.entries(S.byKindMin).filter(([, m]) => m > 0).sort((a, b) => b[1] - a[1]);
   if (kinds.length > 1) C.push({ type: "donut", bg: "#1f0a3d", kinds, col, kick: "YOUR MIX" });
   const b = S.t.best, pbs = [];
-  if (b.RunDist) pbs.push(["🏃", "Longest run", wrNum(b.RunDist.v, 1), "km"]);
-  if (b.SwimDist) pbs.push(["🏊", "Longest swim", wrNum(b.SwimDist.v, 1), "km"]);
-  if (b.RunPace) pbs.push(["⚡", "Fastest pace", Math.floor(b.RunPace.v) + ":" + String(Math.round((b.RunPace.v % 1) * 60)).padStart(2, "0"), "/km"]);
-  if (S.longest && pbs.length < 3) pbs.push(["⏳", "Longest session", wrNum(parseFloat(S.longest.data.duration)), "min"]);
+  if (b.RunDist) pbs.push(["🏃", "Longest run", wrNum(b.RunDist.v, 1), "km", b.RunDist.date]);
+  if (b.SwimDist) pbs.push(["🏊", "Longest swim", wrNum(b.SwimDist.v, 1), "km", b.SwimDist.date]);
+  if (b.RunPace) pbs.push(["⚡", "Fastest pace", Math.floor(b.RunPace.v) + ":" + String(Math.round((b.RunPace.v % 1) * 60)).padStart(2, "0"), "/km", b.RunPace.date]);
+  if (S.longest && pbs.length < 3) pbs.push(["⏳", "Longest session", wrNum(parseFloat(S.longest.data.duration)), "min", S.longest.date]);
   if (pbs.length) C.push({ type: "podium", bg: "#c2410c", kick: "PERSONAL BESTS", pbs });
   if (S.ss.length >= 10) C.push({ type: "week", bg: "#be123c", kick: "YOUR RHYTHM" });
   if (S.ss.length >= 10) { const [title, line] = wrPersonality(S); C.push({ type: "persona", bg: "#6d28d9", kick: "YOUR TRAINING PERSONALITY", title, line, kinds }); }
@@ -5760,9 +5785,45 @@ function wrCards(S) {
   if (S.todos >= 5) odd.push(["✅", "To-dos smashed", wrNum(S.todos), ""]);
   const ext = Object.values(loadExtra()).flat().length; if (ext) odd.push(["➕", "Bonus sessions", wrNum(ext), ""]);
   const bm = S.month.indexOf(Math.max(...S.month)); if (S.ss.length >= 10) odd.push(["🗓️", "Biggest month", WR_MON[bm], `${wrNum(S.month[bm] / 60)} h`]);
+  const kcal = S.ss.reduce((a, x) => a + (parseFloat(x.data?.calories) || 0), 0); if (kcal >= 1000) odd.push(["🔥", "Calories burned", wrNum(kcal), `≈ ${wrNum(kcal / 250)} meat pies`]);
+  if (S.bestStreak >= 3) odd.push(["⚡", "Longest streak", `${S.bestStreak} days`, "in a row"]);
   if (odd.length) C.push({ type: "stickers", bg: "#1d4ed8", kick: "ODDS & ENDS", odd });
   C.push({ type: "summary", bg: "#8b5cf6", kick: `${Y} WRAPPED`, line: n ? `What a year, ${n}. Bring on ${Y + 1}.` : `What a year. Bring on ${Y + 1}.` });
+  return wrStrips(S, C);
+}
+// Extra stats under each card so the cards feel full
+function wrStrips(S, C) {
+  const ss = S.ss, mins = x => parseFloat(x.data?.duration) || 0, kms = x => parseFloat(x.data?.distance) || 0;
+  const of = k => ss.filter(x => ymKind(x) === k), Y = String(S.year);
+  const days = S.days, gap = days.reduce((g, d, i) => i ? Math.max(g, daysBetweenISO(days[i - 1], d) - 1) : g, 0);
+  const dpm = Array(12).fill(0); days.forEach(d => dpm[+d.slice(5, 7) - 1]++);
+  const bmD = dpm.indexOf(Math.max(...dpm));
+  const elapsed = Math.max(1, Math.min(365, daysBetweenISO(Y + "-01-01", todayISO()) + 1));
+  const kmStrip = k => { const a = of(k), tot = a.reduce((x, y) => x + kms(y), 0), lg = a.reduce((x, y) => Math.max(x, kms(y)), 0);
+    return [[k === "Run" ? "Runs" : k === "Swim" ? "Swims" : k === "Walk" ? "Walks" : "Rides", wrNum(a.length)], ["Average", wrNum(tot / Math.max(1, a.length), 1) + " km"], ["Longest", wrNum(lg, 1) + " km"]]; };
+  C.forEach(c => {
+    if (c.type === "dots") c.strip = [["Rest days", wrNum(Math.max(0, elapsed - days.length))], ["Busiest month", `${WR_MON[bmD].slice(0, 3)} · ${dpm[bmD]} days`], ["Longest break", `${gap} day${gap === 1 ? "" : "s"}`]];
+    if (c.type === "months") { const lg = ss.reduce((x, y) => Math.max(x, mins(y)), 0);
+      c.strip = [["Avg session", wrNum(S.t.allMin / Math.max(1, ss.length)) + " min"], ["Longest", wrNum(lg) + " min"], ["Per week", wrNum(S.t.allMin / 60 / Math.max(1, elapsed / 7), 1) + " h"]]; }
+    if (c.type === "track") c.strip = kmStrip("Run");
+    if (c.type === "waves") c.strip = kmStrip("Swim");
+    if (c.type === "plain" && c.emoji === "🚶") c.strip = kmStrip("Walk");
+    if (c.type === "plain" && c.emoji === "🚴") c.strip = kmStrip("Cycle");
+    if (c.type === "week") { const bm = S.month.indexOf(Math.max(...S.month));
+      c.strip = [["Sessions/week", wrNum(ss.length / Math.max(1, elapsed / 7), 1)], ["Biggest month", WR_MON[bm].slice(0, 3)], ["Double days", wrNum(Object.values(ss.reduce((m, x) => (m[x.date] = (m[x.date] || 0) + 1, m), {})).filter(v => v > 1).length)]]; }
+    if (c.type === "drinkgrid") { const ks = Object.keys(daily.drink).filter(k => k.slice(0, 4) === Y), dm = {};
+      ks.forEach(k => { if (daily.drink[k] === "none") dm[k.slice(5, 7)] = (dm[k.slice(5, 7)] || 0) + 1; });
+      const top = Object.entries(dm).sort((a, b) => b[1] - a[1])[0];
+      c.strip = [["Dry share", Math.round(S.drink.dry / Math.max(1, ks.length) * 100) + "%"], ["Best streak", S.drink.dryBest + " days"], ["Driest month", top ? WR_MON[+top[0] - 1].slice(0, 3) : "–"]]; }
+    if (c.type === "weight") { const ks = Object.keys(daily.weights).filter(k => k.slice(0, 4) === Y).sort(), lo = Math.min(...ks.map(k => daily.weights[k]));
+      const wks = Math.max(1, daysBetweenISO(ks[0], ks[ks.length - 1]) / 7);
+      c.strip = [["Weigh-ins", wrNum(ks.length)], ["Lowest", fmtKg(lo, 1)], ["Per week", "−" + wrNum((S.weight.w0 - S.weight.now) / wks, 2)]]; }
+    if (c.type === "podium") c.pbDates = true;
+  });
   return C;
+}
+function wrStripHTML(c) {
+  return c.strip ? `<div class="wr-strip">${c.strip.map(([l, v]) => `<div><b>${escapeHtml(String(v))}</b><span>${escapeHtml(l)}</span></div>`).join("")}</div>` : "";
 }
 function wrDonut(kinds, col) {
   const tot = kinds.reduce((a, [, m]) => a + m, 0); let a0 = -Math.PI / 2, out = "";
@@ -5779,7 +5840,7 @@ function wrDonut(kinds, col) {
   const top = kinds[0], name = k => k === "Mind" ? "Pilates/Yoga" : k;
   return `<div class="wr-donut-wrap"><svg viewBox="0 0 200 200" class="wr-donut">${out}</svg>
     <div class="wr-donut-c"><span>${(DISCIPLINE_CONFIG[top[0]] || {}).icon || "🏅"}</span><b>${Math.round(top[1] / tot * 100)}%</b><small>${name(top[0]).toUpperCase()}</small></div></div>
-    <div class="wr-key">${kinds.slice(0, 6).map(([k, m]) => `<span><i style="background:${col(k)}"></i>${name(k)} <b>${Math.round(m / tot * 100)}%</b></span>`).join("")}</div>`;
+    <div class="wr-mixrows">${kinds.slice(0, 6).map(([k, m]) => `<div><i style="background:${col(k)}"></i><span>${(DISCIPLINE_CONFIG[k] || {}).icon || (k === "Mind" ? "🧘" : "🚶")} ${name(k)}</span><b>${wrNum(m / 60)} h</b><small>${Math.round(m / tot * 100)}%</small></div>`).join("")}</div>`;
 }
 function wrSummaryRows(S) {
   const r = [["📅", "Days trained", wrNum(S.days.length)], ["⏱️", "Hours", wrNum(S.t.allMin / 60)]];
@@ -5797,7 +5858,8 @@ function wrCardHTML(c, S) {
     case "open": {
       cls = "center";
       inner = `<div class="wr-ghost">${Y}</div><div class="wr-emoji">🎁</div><div class="wr-kick">HQ WRAPPED</div>
-        <div class="wr-big">${escapeHtml(nick() ? nick().toUpperCase() : String(Y))}</div>${line}
+        <div class="wr-big" style="font-size:clamp(60px,20vw,110px)">${escapeHtml(nick() ? nick().toUpperCase() : String(Y))}</div>${line}
+        <div class="wr-parade">${[...new Set(S.ss.map(x => (DISCIPLINE_CONFIG[x.discipline] || {}).icon).filter(Boolean))].slice(0, 7).map((e, k) => `<span style="animation-delay:${0.2 + k * 0.1}s">${e}</span>`).join("")}</div>
         <div class="wr-sparkles">${"✦ ".repeat(14)}</div>`;
       break;
     }
@@ -5848,7 +5910,7 @@ function wrCardHTML(c, S) {
       cls = "center";
       const order = c.pbs.length >= 3 ? [c.pbs[1], c.pbs[0], c.pbs[2]] : c.pbs, h = c.pbs.length >= 3 ? [70, 100, 50] : [100, 75];
       inner = `<div class="wr-emoji">🏅</div><div class="wr-kick">${c.kick}</div>
-        <div class="wr-podium">${order.map((p, k) => `<div class="pd"><div class="pv">${p[0]}<b>${escapeHtml(p[2])}</b><small>${p[3]}</small></div><div class="blk" style="height:${h[k] || 60}px;animation-delay:${k * 0.12}s"><span>${escapeHtml(p[1])}</span></div></div>`).join("")}</div>
+        <div class="wr-podium">${order.map((p, k) => `<div class="pd"><div class="pv">${p[0]}<b>${escapeHtml(p[2])}</b><small>${p[3]}</small></div><div class="blk" style="height:${(h[k] || 60) * 1.5}px;animation-delay:${k * 0.12}s"><span>${escapeHtml(p[1])}</span>${p[4] ? `<em>${shortDate(p[4])}</em>` : ""}</div></div>`).join("")}</div>
         ${c.pbs.length > 3 ? `<p class="wr-line">${c.pbs.slice(3).map(p => `${p[0]} ${p[1]}: ${p[2]} ${p[3]}`).join(" · ")}</p>` : ""}`;
       break;
     }
@@ -5908,7 +5970,7 @@ function wrCardHTML(c, S) {
       inner = `${c.emoji ? `<div class="wr-emoji">${c.emoji}</div>` : ""}<div class="wr-kick">${escapeHtml(c.kick)}</div>${wrBig(c)}${line}`;
     }
   }
-  return `<div class="wr-card ${cls}" style="--wbg:${c.bg};--wink:${c.ink || "#fff"}">${inner}</div>`;
+  return `<div class="wr-card ${cls}" style="--wbg:${c.bg};--wink:${c.ink || "#fff"}">${inner}${wrStripHTML(c)}</div>`;
 }
 
 let wrState = null;
