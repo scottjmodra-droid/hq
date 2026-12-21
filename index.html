@@ -2771,7 +2771,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.5";
+const APP_VERSION = "5.6";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5618,7 +5618,7 @@ function renderRpePreview(cfg) {
 
 // ===================== HQ WRAPPED =====================
 // Story mode, from 25 Dec to end of Jan, rebuilt live from HQ's own data each time it opens.
-function wrappedYear() { const t = todayISO(), y = +t.slice(0, 4), md = t.slice(5); return md >= "12-25" ? y : md <= "01-31" ? y - 1 : null; }
+function wrappedYear() { const t = todayISO(), y = +t.slice(0, 4), md = t.slice(5); return md >= "12-15" ? y : md <= "01-31" ? y - 1 : null; }
 function wrappedOpenable() { return wrappedYear() != null || /[?&]wrapped=1/.test(location.search); }
 function wrappedYearForce() { return wrappedYear() || +todayISO().slice(0, 4); }
 const WR_DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
