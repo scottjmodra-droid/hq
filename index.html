@@ -2353,6 +2353,67 @@ img, svg { -webkit-user-drag: none; }
 .wr-donut { width: 180px; height: 180px; margin-top: 12px; }
 .wr-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin-top: 10px; font-size: 13px; }
 .wr-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.wr-card.left { align-items: flex-start; text-align: left; justify-content: center; }
+.wr-card.left .wr-line { margin-left: 0; }
+.wr-card.top { justify-content: flex-start; padding-top: 90px; }
+.wr-emoji.sm { font-size: 44px; }
+.wr-ghost { position: absolute; top: 12%; left: 0; right: 0; font-family: 'Bebas Neue', sans-serif; font-size: 46vw; line-height: 1; opacity: .12; letter-spacing: -2px; pointer-events: none; }
+.wr-sparkles { position: absolute; bottom: 12%; left: 0; right: 0; letter-spacing: 6px; opacity: .5; font-size: 14px; animation: wrTw 2s ease-in-out infinite alternate; }
+@keyframes wrTw { from { opacity: .2; } to { opacity: .7; } }
+.wr-dots { width: 100%; max-width: 380px; margin-top: 18px; }
+.wr-mon { display: flex; justify-content: space-between; width: 100%; max-width: 380px; font-size: 11px; opacity: .6; margin-top: 4px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+.wr-bars12 { display: flex; align-items: flex-end; gap: 5px; width: 100%; height: 170px; margin-top: 22px; }
+.wr-bars12 .b { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.wr-bars12 i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: rgba(255,255,255,0.45); transform-origin: bottom; animation: wrGrow .7s cubic-bezier(.2,.8,.2,1) backwards; }
+.wr-bars12 i.top { background: #fff; box-shadow: 0 0 16px rgba(255,255,255,.6); }
+.wr-bars12 span { font-family: 'Bebas Neue', sans-serif; font-size: 13px; opacity: .8; }
+@keyframes wrGrow { from { transform: scaleY(0); } }
+.wr-track { position: relative; width: 100%; max-width: 360px; height: 70px; margin-top: 26px; }
+.wr-track .road { position: absolute; top: 22px; left: 0; right: 0; height: 12px; border-radius: 6px; background: rgba(0,0,0,0.25); overflow: hidden; }
+.wr-track .road i { display: block; height: 100%; background: repeating-linear-gradient(90deg, #fff 0 14px, rgba(255,255,255,.6) 14px 22px); animation: wrW 1.2s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: left; }
+@keyframes wrW { from { transform: scaleX(0); } }
+.wr-track .runner { position: absolute; top: -10px; transform: translateX(-50%) scaleX(-1); font-size: 30px; }
+.wr-track .mk { position: absolute; top: 42px; transform: translateX(-50%); font-family: 'Bebas Neue', sans-serif; font-size: 14px; opacity: .85; }
+.wr-waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38%; }
+.wr-swimmers { font-size: 26px; margin-top: 14px; letter-spacing: 2px; max-width: 320px; }
+.wr-cap { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 16px; opacity: .85; margin-top: 4px; }
+.wr-donut-wrap { position: relative; width: 240px; height: 240px; margin-top: 14px; }
+.wr-donut { width: 100%; height: 100%; }
+.wr-seg { animation: wrIn .6s ease backwards; }
+.wr-donut-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.wr-donut-c span { font-size: 30px; } .wr-donut-c b { font-family: 'Bebas Neue', sans-serif; font-size: 46px; font-weight: 400; line-height: 1; } .wr-donut-c small { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 15px; opacity: .85; }
+.wr-key b { font-weight: 600; }
+.wr-podium { display: flex; align-items: flex-end; justify-content: center; gap: 8px; width: 100%; max-width: 360px; margin-top: 24px; }
+.wr-podium .pd { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.wr-podium .pv { display: flex; flex-direction: column; align-items: center; font-size: 26px; margin-bottom: 6px; }
+.wr-podium .pv b { font-family: 'Bebas Neue', sans-serif; font-size: 34px; font-weight: 400; line-height: 1; } .wr-podium .pv small { font-size: 12px; opacity: .85; }
+.wr-podium .blk { width: 100%; border-radius: 10px 10px 0 0; background: rgba(255,255,255,0.22); display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; transform-origin: bottom; animation: wrGrow .6s cubic-bezier(.2,.8,.2,1) backwards; }
+.wr-podium .blk span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .9; padding: 0 4px; }
+.wr-hbars { width: 100%; max-width: 360px; margin-top: 18px; display: flex; flex-direction: column; gap: 7px; }
+.wr-hbars .r { display: grid; grid-template-columns: 38px 1fr 28px; align-items: center; gap: 8px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: 16px; opacity: .75; }
+.wr-hbars .r.top { opacity: 1; }
+.wr-hbars .r div { height: 14px; border-radius: 7px; background: rgba(0,0,0,0.2); overflow: hidden; }
+.wr-hbars .r i { display: block; height: 100%; background: #fff; border-radius: 7px; animation: wrW .8s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: left; }
+.wr-hbars .r b { font-weight: 400; text-align: right; }
+.wr-tcard .wr-big.long { font-size: clamp(36px, 10.5vw, 60px); }
+.wr-tcard { width: 100%; max-width: 340px; padding: 22px 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(255,255,255,.04)); border: 2px solid rgba(232,248,74,.7); box-shadow: 0 0 40px -8px rgba(232,248,74,.5), inset 0 0 30px rgba(255,255,255,.06); }
+.wr-stats { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.wr-stats .s { display: grid; grid-template-columns: 108px 1fr 30px; align-items: center; gap: 8px; font-family: 'Bebas Neue', sans-serif; letter-spacing: 1.5px; font-size: 14px; text-align: left; }
+.wr-stats .s div { height: 10px; border-radius: 5px; background: rgba(0,0,0,0.25); overflow: hidden; }
+.wr-stats .s i { display: block; height: 100%; background: #e8f84a; animation: wrW .8s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: left; }
+.wr-stats .s b { font-weight: 400; color: #e8f84a; text-align: right; font-size: 16px; }
+.wr-dgrid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; width: 100%; max-width: 330px; margin-top: 18px; }
+.wr-dgrid i { aspect-ratio: 1; border-radius: 3px; animation: wrIn .3s ease backwards; }
+.wr-wline { width: 100%; max-width: 360px; height: 150px; margin-top: 16px; overflow: visible; }
+.wr-wline .draw { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: wrDraw 1.6s ease forwards .2s; }
+@keyframes wrDraw { to { stroke-dashoffset: 0; } }
+.wr-ends { display: flex; justify-content: space-between; width: 100%; max-width: 360px; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px; }
+.wr-stickers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 360px; margin-top: 22px; }
+.wr-stickers .st { background: var(--sb); color: #1a0633; border-radius: 18px; padding: 16px 10px; transform: rotate(var(--r)); box-shadow: 0 8px 20px rgba(0,0,0,.3); display: flex; flex-direction: column; align-items: center; animation: wrPop .5s cubic-bezier(.2,1.6,.4,1) backwards; }
+.wr-stickers .st .e { font-size: 30px; } .wr-stickers .st b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 26px; line-height: 1.05; margin-top: 4px; }
+.wr-stickers .st small { font-size: 13px; font-weight: 600; } .wr-stickers .st .l { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; opacity: .8; }
+.wr-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin-top: 12px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .wr-bars12 i, .wr-track .road i, .wr-seg, .wr-podium .blk, .wr-hbars .r i, .wr-stats .s i, .wr-dgrid i, .wr-stickers .st, .wr-sparkles { animation: none; } .wr-wline .draw { animation: none; stroke-dashoffset: 0; } }
 .wr-share { margin-top: 22px; padding: 14px 22px; border: 0; border-radius: 12px; background: #e8f84a; color: #1a0633; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; }
 @media (prefers-reduced-motion: reduce) { .wr-card, .wr-emoji { animation: none; } }
 .ys-next { text-align: right; color: #9684b8; font-size: 12px; }
@@ -2771,7 +2832,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.6";
+const APP_VERSION = "5.7";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5668,61 +5729,53 @@ function wrPersonality(S) {
   return ["The All-Rounder", "A bit of everything, and plenty of it."];
 }
 function wrCards(S) {
-  const C = [], n = nick(), Y = S.year, c = k => (DISCIPLINE_CONFIG[k] || {}).color || "#8b5cf6";
-  const hrs = S.t.allMin / 60;
-  C.push({ bg: "#8b5cf6", emoji: "🎁", kick: `HQ WRAPPED ${Y}`, big: n ? n.toUpperCase() : "YOUR YEAR", line: n ? "Your year, in numbers. Tap to start." : "Tap to start." });
-  if (S.days.length) C.push({ bg: "#e8f84a", ink: "#1a0633", emoji: "📅", kick: `IN ${Y} YOU TRAINED ON`, big: wrNum(S.days.length), unit: "DAYS", line: `That's ${Math.round(S.days.length / 3.65)}% of the year.` });
-  if (hrs >= 1) C.push({ bg: "#38bdf8", emoji: "⏱️", kick: "TIME PUT IN", big: wrNum(hrs), unit: "HOURS", line: `Across ${wrNum(S.ss.length)} sessions. That's ${wrNum(hrs / 38, 1)} full work weeks of sweat.` });
-  const run = S.t.km.Run || 0;
-  if (run >= 1) C.push({ bg: c("Run"), emoji: "🏃", kick: run >= 1000 ? "WELCOME TO THE" : "YOU RAN", big: run >= 1000 ? "1,000 KM CLUB" : wrNum(run, 0), unit: run >= 1000 ? "" : "KM",
-    line: run >= 1000 ? `${wrNum(run, 0)} km this year. Melbourne to Sydney and then some.` : run >= 880 ? "Further than Melbourne to Sydney." : run >= 42.2 ? `That's ${wrNum(run / 42.195, 1)} marathons.` : "Every kilometre counts." });
-  const swim = S.t.km.Swim || 0;
-  if (swim >= 1) C.push({ bg: c("Swim"), emoji: "🏊", kick: "YOU SWAM", big: wrNum(swim, swim >= 100 ? 0 : 1), unit: "KM", line: swim >= 34 ? `That's the English Channel ${wrNum(swim / 34, 1)} times.` : `That's ${wrNum(swim * 40)} lengths of a 25 m pool.` });
-  const walk = S.t.km.Walk || 0;
-  if (walk >= 5) C.push({ bg: c("Walk") || "#a3e635", emoji: "🚶", kick: "YOU WALKED", big: wrNum(walk, 0), unit: "KM", line: walk >= 880 ? "Further than Melbourne to Sydney." : `About ${wrNum(walk * 1300)} steps of it.` });
-  if ((S.t.km.Cycle || 0) >= 5) C.push({ bg: c("Cycle"), emoji: "🚴", kick: "YOU RODE", big: wrNum(S.t.km.Cycle, 0), unit: "KM", line: "Tour de You." });
+  const C = [], n = nick(), Y = S.year, col = k => (DISCIPLINE_CONFIG[k] || {}).color || (k === "Mind" ? "#fb7185" : k === "Walk" ? "#a3e635" : "#8b5cf6");
+  const hrs = S.t.allMin / 60, run = S.t.km.Run || 0, swim = S.t.km.Swim || 0, walk = S.t.km.Walk || 0;
+  C.push({ type: "open", bg: "#8b5cf6", line: n ? "Your year, in numbers. Tap to start." : "Tap to start." });
+  if (S.days.length) C.push({ type: "dots", bg: "#e8f84a", ink: "#1a0633", kick: `${Y} IN DOTS`, big: wrNum(S.days.length), unit: "DAYS TRAINED", line: `That's ${Math.round(S.days.length / 3.65)}% of the year. Each lit dot is a day you showed up.` });
+  if (hrs >= 1) C.push({ type: "months", bg: "#38bdf8", kick: "TIME PUT IN", big: wrNum(hrs), unit: "HOURS", line: `${wrNum(S.ss.length)} sessions. ${wrNum(hrs / 38, 1)} full work weeks of sweat.` });
+  if (run >= 1) C.push({ type: "track", bg: col("Run"), km: run, kick: run >= 1000 ? "WELCOME TO THE" : "YOU RAN", big: run >= 1000 ? "1,000 KM CLUB" : wrNum(run, 0), unit: run >= 1000 ? "" : "KM",
+    line: run >= 1000 ? `${wrNum(run, 0)} km. Melbourne to Sydney and then some.` : run >= 880 ? "Further than Melbourne to Sydney." : run >= 42.2 ? `That's ${wrNum(run / 42.195, 1)} marathons.` : "Every kilometre counts." });
+  if (swim >= 1) C.push({ type: "waves", bg: "#0e7490", km: swim, kick: "YOU SWAM", big: wrNum(swim, swim >= 100 ? 0 : 1), unit: "KM",
+    line: swim >= 34 ? `The English Channel, ${wrNum(swim / 34, 1)} times over.` : `${wrNum(swim * 40)} lengths of a 25 m pool.` });
+  if (walk >= 5) C.push({ type: "plain", bg: "#65a30d", emoji: "🚶", kick: "YOU WALKED", big: wrNum(walk, 0), unit: "KM", line: walk >= 880 ? "Further than Melbourne to Sydney." : `About ${wrNum(walk * 1300)} steps of it.` });
+  if ((S.t.km.Cycle || 0) >= 5) C.push({ type: "plain", bg: col("Cycle"), emoji: "🚴", kick: "YOU RODE", big: wrNum(S.t.km.Cycle, 0), unit: "KM", line: "Tour de You." });
   const kinds = Object.entries(S.byKindMin).filter(([, m]) => m > 0).sort((a, b) => b[1] - a[1]);
-  if (kinds.length > 1) C.push({ bg: "#1f0a3d", emoji: "🍩", kick: "YOUR MIX", big: (kinds[0][0] === "Mind" ? "PILATES/YOGA" : kinds[0][0].toUpperCase()), unit: "", line: `Your number one, at ${Math.round(kinds[0][1] / S.t.allMin * 100)}% of your time.`, donut: kinds });
+  if (kinds.length > 1) C.push({ type: "donut", bg: "#1f0a3d", kinds, col, kick: "YOUR MIX" });
   const b = S.t.best, pbs = [];
-  if (b.RunDist) pbs.push(["🏃", "Longest run", wrNum(b.RunDist.v, 1) + " km"]);
-  if (b.SwimDist) pbs.push(["🏊", "Longest swim", wrNum(b.SwimDist.v, 1) + " km"]);
-  if (b.RunPace) pbs.push(["⚡", "Fastest 5 km+ pace", Math.floor(b.RunPace.v) + ":" + String(Math.round((b.RunPace.v % 1) * 60)).padStart(2, "0") + " /km"]);
-  if (S.longest) pbs.push(["⏳", "Longest session", wrNum(parseFloat(S.longest.data.duration)) + " min " + (S.longest.discipline || "").toLowerCase()]);
-  if (pbs.length) C.push({ bg: "#fb923c", emoji: "🏅", kick: "PERSONAL BESTS", list: pbs });
-  if (S.ss.length >= 10) {
-    const bm = S.month.indexOf(Math.max(...S.month)), bd = S.dow.indexOf(Math.max(...S.dow));
-    C.push({ bg: "#f43f5e", emoji: "📈", kick: "YOUR RHYTHM", list: [["🗓️", "Biggest month", `${WR_MON[bm]} · ${wrNum(S.month[bm] / 60)} h`], ["📆", "Favourite day", WR_DAY[bd]], ["🔥", "Longest streak", `${S.bestStreak} days in a row`]] });
-  }
-  if (S.ss.length >= 10) { const [title, line] = wrPersonality(S); C.push({ bg: "#a855f7", emoji: "🧬", kick: "YOUR TRAINING PERSONALITY", big: title.toUpperCase(), line }); }
-  if (S.drink.dry >= 1) {
-    const better = S.drink.pctB > S.drink.pctA + 2;
-    C.push({ bg: DRINK_COLORS.none, ink: "#1a0633", emoji: "💧", kick: "DRY DAYS", big: wrNum(S.drink.dry), unit: "DAYS",
-      line: `Best run: ${S.drink.dryBest} in a row.${better ? ` And the second half of the year beat the first, ${S.drink.pctB}% vs ${S.drink.pctA}% dry.` : ""}${S.drink.first && S.drink.first > Y + "-01-15" ? ` (Since ${shortDate(S.drink.first)}.)` : ""}` });
-  }
-  if (S.weight.w0 != null && S.weight.now != null && S.weight.w0 - S.weight.now >= 0.5) {
-    const lost = S.weight.w0 - S.weight.now, ms = S.weight.msHits;
-    C.push({ bg: "#e8f84a", ink: "#1a0633", emoji: "⚖️", kick: S.weight.first > Y + "-01-15" ? `SINCE ${shortDate(S.weight.first).toUpperCase()}` : "THIS YEAR", big: "−" + wrNum(lost, 1), unit: "KG",
-      line: `${fmtKg(S.weight.w0, 1)} → ${fmtKg(S.weight.now, 1)} kg.${ms.length ? ` Milestone ${fmtKg(ms[ms.length - 1].kg, 0)} smashed on ${shortDate(ms[ms.length - 1].hitDate)}.` : ""}` });
-  }
-  if (stepsSet.on && S.steps.n >= 1) C.push({ bg: STEPS_COL, ink: "#1a0633", emoji: "👟", kick: `DAYS AT ${stepsLabel()} STEPS`, big: wrNum(S.steps.n), unit: "DAYS", line: `Best streak: ${S.steps.best} in a row.` });
+  if (b.RunDist) pbs.push(["🏃", "Longest run", wrNum(b.RunDist.v, 1), "km"]);
+  if (b.SwimDist) pbs.push(["🏊", "Longest swim", wrNum(b.SwimDist.v, 1), "km"]);
+  if (b.RunPace) pbs.push(["⚡", "Fastest pace", Math.floor(b.RunPace.v) + ":" + String(Math.round((b.RunPace.v % 1) * 60)).padStart(2, "0"), "/km"]);
+  if (S.longest && pbs.length < 3) pbs.push(["⏳", "Longest session", wrNum(parseFloat(S.longest.data.duration)), "min"]);
+  if (pbs.length) C.push({ type: "podium", bg: "#c2410c", kick: "PERSONAL BESTS", pbs });
+  if (S.ss.length >= 10) C.push({ type: "week", bg: "#be123c", kick: "YOUR RHYTHM" });
+  if (S.ss.length >= 10) { const [title, line] = wrPersonality(S); C.push({ type: "persona", bg: "#6d28d9", kick: "YOUR TRAINING PERSONALITY", title, line, kinds }); }
+  if (S.drink.dry >= 1) C.push({ type: "drinkgrid", bg: "#14532d", kick: "DRY DAYS", big: wrNum(S.drink.dry), unit: "DAYS",
+    line: `Best run: ${S.drink.dryBest} in a row.${S.drink.pctB > S.drink.pctA + 2 ? ` Second half beat the first: ${S.drink.pctB}% vs ${S.drink.pctA}% dry.` : ""}` });
+  if (S.weight.w0 != null && S.weight.now != null && S.weight.w0 - S.weight.now >= 0.5) C.push({ type: "weight", bg: "#e8f84a", ink: "#1a0633",
+    kick: S.weight.first > Y + "-01-15" ? `SINCE ${shortDate(S.weight.first).toUpperCase()}` : "THIS YEAR", big: "−" + wrNum(S.weight.w0 - S.weight.now, 1), unit: "KG" });
+  if (stepsSet.on && S.steps.n >= 1) C.push({ type: "plain", bg: "#0f766e", emoji: "👟", kick: `DAYS AT ${stepsLabel()} STEPS`, big: wrNum(S.steps.n), unit: "DAYS", line: `Best streak: ${S.steps.best} in a row.` });
   const odd = [];
-  if (S.favWorkout) odd.push(["🏋️", "Go-to workout", `${S.favWorkout[0]} ×${S.favWorkout[1]}`]);
-  if (S.todos >= 5) odd.push(["✅", "To-dos ticked off", wrNum(S.todos)]);
-  const ext = Object.values(loadExtra()).flat().length; if (ext) odd.push(["➕", "Extra sessions added", wrNum(ext)]);
-  if (odd.length) C.push({ bg: "#4c7dff", emoji: "🎲", kick: "ODDS & ENDS", list: odd });
-  C.push({ bg: "#8b5cf6", emoji: "🏆", kick: `${Y} WRAPPED`, summary: true, line: n ? `What a year, ${n}. Bring on ${Y + 1}.` : `What a year. Bring on ${Y + 1}.` });
+  if (S.favWorkout) odd.push(["🏋️", "Go-to workout", S.favWorkout[0], `×${S.favWorkout[1]}`]);
+  if (S.todos >= 5) odd.push(["✅", "To-dos smashed", wrNum(S.todos), ""]);
+  const ext = Object.values(loadExtra()).flat().length; if (ext) odd.push(["➕", "Bonus sessions", wrNum(ext), ""]);
+  const bm = S.month.indexOf(Math.max(...S.month)); if (S.ss.length >= 10) odd.push(["🗓️", "Biggest month", WR_MON[bm], `${wrNum(S.month[bm] / 60)} h`]);
+  if (odd.length) C.push({ type: "stickers", bg: "#1d4ed8", kick: "ODDS & ENDS", odd });
+  C.push({ type: "summary", bg: "#8b5cf6", kick: `${Y} WRAPPED`, line: n ? `What a year, ${n}. Bring on ${Y + 1}.` : `What a year. Bring on ${Y + 1}.` });
   return C;
 }
-function wrDonut(kinds) {
+function wrDonut(kinds, col) {
   const tot = kinds.reduce((a, [, m]) => a + m, 0); let a0 = -Math.PI / 2, out = "";
-  kinds.forEach(([k, m]) => {
-    const a1 = a0 + (m / tot) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0, R = 80, r = 50;
+  kinds.forEach(([k, m], i) => {
+    const a1 = a0 + (m / tot) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0, R = 92, r = 58;
     const p = (a, rr) => `${(100 + rr * Math.cos(a)).toFixed(1)},${(100 + rr * Math.sin(a)).toFixed(1)}`;
-    out += `<path d="M${p(a0, R)} A${R},${R} 0 ${large} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${large} 0 ${p(a0, r)} Z" fill="${(DISCIPLINE_CONFIG[k] || {}).color || (k === "Mind" ? "#fb7185" : k === "Walk" ? "#a3e635" : "#8b5cf6")}"/>`;
+    out += `<path class="wr-seg" style="animation-delay:${i * 0.12}s" d="M${p(a0, R)} A${R},${R} 0 ${large} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${large} 0 ${p(a0, r)} Z" fill="${col(k)}"/>`;
     a0 = a1;
   });
-  const key = kinds.slice(0, 5).map(([k, m]) => `<span><i style="background:${(DISCIPLINE_CONFIG[k] || {}).color || (k === "Mind" ? "#fb7185" : "#a3e635")}"></i>${k === "Mind" ? "Pilates/Yoga" : k} ${Math.round(m / tot * 100)}%</span>`).join("");
-  return `<svg viewBox="0 0 200 200" class="wr-donut">${out}</svg><div class="wr-key">${key}</div>`;
+  const top = kinds[0], name = k => k === "Mind" ? "Pilates/Yoga" : k;
+  return `<div class="wr-donut-wrap"><svg viewBox="0 0 200 200" class="wr-donut">${out}</svg>
+    <div class="wr-donut-c"><span>${(DISCIPLINE_CONFIG[top[0]] || {}).icon || "🏅"}</span><b>${Math.round(top[1] / tot * 100)}%</b><small>${name(top[0]).toUpperCase()}</small></div></div>
+    <div class="wr-key">${kinds.slice(0, 6).map(([k, m]) => `<span><i style="background:${col(k)}"></i>${name(k)} <b>${Math.round(m / tot * 100)}%</b></span>`).join("")}</div>`;
 }
 function wrSummaryRows(S) {
   const r = [["📅", "Days trained", wrNum(S.days.length)], ["⏱️", "Hours", wrNum(S.t.allMin / 60)]];
@@ -5732,15 +5785,128 @@ function wrSummaryRows(S) {
   if (stepsSet.on && S.steps.n) r.push(["👟", "Step-goal days", wrNum(S.steps.n)]);
   return r.slice(0, 7);
 }
+function wrBig(c) { return `<div class="wr-big${String(c.big).length > 9 ? " long" : ""}">${escapeHtml(c.big)}</div>${c.unit ? `<div class="wr-unit">${c.unit}</div>` : ""}`; }
 function wrCardHTML(c, S) {
-  const ink = c.ink || "#fff";
-  let body = "";
-  if (c.list) body = `<div class="wr-list">${c.list.map(([e, l, v]) => `<div class="wr-li"><span class="e">${e}</span><span class="l">${escapeHtml(l)}</span><b>${escapeHtml(v)}</b></div>`).join("")}</div>`;
-  else if (c.summary) body = `<div class="wr-list">${wrSummaryRows(S).map(([e, l, v]) => `<div class="wr-li"><span class="e">${e}</span><span class="l">${l}</span><b>${v}</b></div>`).join("")}</div>
-      <p class="wr-line">${escapeHtml(c.line)}</p><button class="wr-share" id="wrShare">SAVE / SHARE IMAGE</button>`;
-  else body = `${c.donut ? wrDonut(c.donut) : ""}<div class="wr-big${String(c.big).length > 9 ? " long" : ""}">${escapeHtml(c.big)}</div>${c.unit ? `<div class="wr-unit">${c.unit}</div>` : ""}<p class="wr-line">${escapeHtml(c.line || "")}</p>`;
-  return `<div class="wr-card" style="--wbg:${c.bg};--wink:${ink}"><div class="wr-emoji">${c.emoji}</div><div class="wr-kick">${escapeHtml(c.kick)}</div>${body}</div>`;
+  const Y = S.year, line = c.line ? `<p class="wr-line">${escapeHtml(c.line)}</p>` : "";
+  let inner = "", cls = "";
+  switch (c.type) {
+    case "open": {
+      cls = "center";
+      inner = `<div class="wr-ghost">${Y}</div><div class="wr-emoji">🎁</div><div class="wr-kick">HQ WRAPPED</div>
+        <div class="wr-big">${escapeHtml(nick() ? nick().toUpperCase() : String(Y))}</div>${line}
+        <div class="wr-sparkles">${"✦ ".repeat(14)}</div>`;
+      break;
+    }
+    case "dots": {   // 53 x 7 calendar of the year
+      cls = "top";
+      const set = new Set(S.days), start = Y + "-01-01"; let d = start, cells = "";
+      const lead = parseLocalISO(start).getDay(), size = 6, gap = 1.6, step = size + gap;
+      let i = lead;
+      while (d.slice(0, 4) === String(Y)) {
+        const x = Math.floor(i / 7) * step, y = (i % 7) * step, on = set.has(d), future = d > todayISO();
+        cells += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" rx="1.6" fill="${on ? "#1a0633" : future ? "rgba(26,6,51,0.06)" : "rgba(26,6,51,0.16)"}"/>`;
+        d = addDaysISO(d, 1); i++;
+      }
+      const w = Math.ceil(i / 7) * step;
+      inner = `<div class="wr-kick">${c.kick}</div>${wrBig(c)}<svg class="wr-dots" viewBox="0 0 ${w.toFixed(0)} ${(7 * step).toFixed(0)}">${cells}</svg>
+        <div class="wr-mon">${["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].map(m => `<span>${m}</span>`).join("")}</div>${line}`;
+      break;
+    }
+    case "months": {
+      cls = "left";
+      const mx = Math.max(...S.month, 1);
+      inner = `<div class="wr-emoji sm">⏱️</div><div class="wr-kick">${c.kick}</div>${wrBig(c)}
+        <div class="wr-bars12">${S.month.map((m, k) => `<div class="b"><i style="height:${Math.max(3, m / mx * 100)}%;animation-delay:${k * 0.05}s" class="${m === mx ? "top" : ""}"></i><span>${"JFMAMJJASOND"[k]}</span></div>`).join("")}</div>${line}`;
+      break;
+    }
+    case "track": {
+      cls = "center";
+      const goal = c.km >= 1000 ? Math.ceil(c.km / 250) * 250 : 1000, pos = Math.min(1, c.km / goal) * 100;
+      const marks = [0, 250, 500, 750, 1000].filter(m => m <= goal);
+      inner = `<div class="wr-kick">${c.kick}</div>${wrBig(c)}
+        <div class="wr-track"><div class="road"><i style="width:${pos}%"></i></div><span class="runner" style="left:${pos}%">🏃</span>
+          ${marks.map(m => `<span class="mk" style="left:${m / goal * 100}%">${m === 1000 ? "🏁" : m}</span>`).join("")}</div>${line}`;
+      break;
+    }
+    case "waves": {
+      cls = "center";
+      const times = Math.floor(c.km / 34), icons = times >= 1 ? "🏊".repeat(Math.min(times, 12)) : "";
+      inner = `<svg class="wr-waves" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 60 Q50 30 100 60 T200 60 T300 60 T400 60 V120 H0Z" fill="rgba(255,255,255,0.10)"/><path d="M0 80 Q50 55 100 80 T200 80 T300 80 T400 80 V120 H0Z" fill="rgba(255,255,255,0.14)"/></svg>
+        <div class="wr-kick">${c.kick}</div>${wrBig(c)}${icons ? `<div class="wr-swimmers">${icons}</div><div class="wr-cap">${times} × THE ENGLISH CHANNEL</div>` : ""}${line}`;
+      break;
+    }
+    case "donut": {
+      cls = "center";
+      inner = `<div class="wr-kick">${c.kick}</div>${wrDonut(c.kinds, c.col)}`;
+      break;
+    }
+    case "podium": {
+      cls = "center";
+      const order = c.pbs.length >= 3 ? [c.pbs[1], c.pbs[0], c.pbs[2]] : c.pbs, h = c.pbs.length >= 3 ? [70, 100, 50] : [100, 75];
+      inner = `<div class="wr-emoji">🏅</div><div class="wr-kick">${c.kick}</div>
+        <div class="wr-podium">${order.map((p, k) => `<div class="pd"><div class="pv">${p[0]}<b>${escapeHtml(p[2])}</b><small>${p[3]}</small></div><div class="blk" style="height:${h[k] || 60}px;animation-delay:${k * 0.12}s"><span>${escapeHtml(p[1])}</span></div></div>`).join("")}</div>
+        ${c.pbs.length > 3 ? `<p class="wr-line">${c.pbs.slice(3).map(p => `${p[0]} ${p[1]}: ${p[2]} ${p[3]}`).join(" · ")}</p>` : ""}`;
+      break;
+    }
+    case "week": {
+      cls = "left";
+      const mx = Math.max(...S.dow, 1), fav = S.dow.indexOf(mx), order = [1, 2, 3, 4, 5, 6, 0];
+      inner = `<div class="wr-kick">${c.kick}</div><div class="wr-big long">${WR_DAY[fav].toUpperCase()}S</div><div class="wr-unit">YOUR FAVOURITE DAY</div>
+        <div class="wr-hbars">${order.map(k => `<div class="r ${k === fav ? "top" : ""}"><span>${WR_DAY[k].slice(0, 3).toUpperCase()}</span><div><i style="width:${S.dow[k] / mx * 100}%"></i></div><b>${S.dow[k]}</b></div>`).join("")}</div>
+        <p class="wr-line">🔥 Longest streak: <b>${S.bestStreak} days</b> in a row.</p>`;
+      break;
+    }
+    case "persona": {
+      cls = "center";
+      const st = [["CONSISTENCY", Math.min(100, S.days.length / 365 * 130)], ["DISTANCE", Math.min(100, ((S.t.km.Run || 0) + (S.t.km.Swim || 0) * 4 + (S.t.km.Walk || 0) * 0.5 + (S.t.km.Cycle || 0) * 0.3) / 12)],
+        ["VARIETY", Math.min(100, (c.kinds || []).length / 5 * 100)], ["STREAKS", Math.min(100, S.bestStreak / 30 * 100)], ["GRIT", Math.min(100, S.t.allMin / 60 / 250 * 100)]];
+      inner = `<div class="wr-tcard"><div class="wr-kick">${c.kick}</div><div class="wr-emoji">🧬</div><div class="wr-big long">${escapeHtml(c.title.toUpperCase())}</div>
+        <p class="wr-line" style="margin-top:8px">${escapeHtml(c.line)}</p>
+        <div class="wr-stats">${st.map(([l, v], k) => `<div class="s"><span>${l}</span><div><i style="width:${Math.round(v)}%;animation-delay:${0.2 + k * 0.1}s"></i></div><b>${Math.round(v)}</b></div>`).join("")}</div></div>`;
+      break;
+    }
+    case "drinkgrid": {
+      cls = "top";
+      const keys = Object.keys(daily.drink).filter(k => k.slice(0, 4) === String(Y)).sort();
+      inner = `<div class="wr-emoji">💧</div><div class="wr-kick">${c.kick}</div>${wrBig(c)}
+        <div class="wr-dgrid">${keys.map((k, i) => `<i style="background:${DRINK_COLORS[daily.drink[k]] || "#333"};animation-delay:${Math.min(i, 120) * 0.006}s"></i>`).join("")}</div>
+        <div class="wr-key">${["none", "light", "full"].map(x => `<span><i style="background:${DRINK_COLORS[x]}"></i>${DRINK_NAMES[x]}</span>`).join("")}</div>${line}`;
+      break;
+    }
+    case "weight": {
+      cls = "left";
+      const ks = Object.keys(daily.weights).filter(k => k.slice(0, 4) === String(Y)).sort(), pts = ks.map(k => [k, weightAvg(k).avg]);
+      const lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1])), W = 300, H = 120;
+      const X = i => (i / Math.max(1, pts.length - 1)) * W, Yp = v => 10 + (hi - v) / Math.max(0.1, hi - lo) * (H - 20);
+      const d = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Yp(p[1]).toFixed(1)}`).join(" ");
+      const ms = S.weight.msHits;
+      inner = `<div class="wr-emoji sm">⚖️</div><div class="wr-kick">${c.kick}</div>${wrBig(c)}
+        <svg class="wr-wline" viewBox="-6 0 312 ${H}"><path d="${d}" fill="none" stroke="#1a0633" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="draw"/>
+          <circle cx="0" cy="${Yp(pts[0][1])}" r="6" fill="#1a0633"/><circle cx="${W}" cy="${Yp(pts[pts.length - 1][1])}" r="7" fill="#1a0633"/></svg>
+        <div class="wr-ends"><span>${fmtKg(S.weight.w0, 1)}</span><span>${fmtKg(S.weight.now, 1)} kg</span></div>
+        ${ms.length ? `<p class="wr-line">🏁 Milestone ${fmtKg(ms[ms.length - 1].kg, 0)} smashed on ${shortDate(ms[ms.length - 1].hitDate)}.</p>` : ""}`;
+      break;
+    }
+    case "stickers": {
+      cls = "center";
+      inner = `<div class="wr-kick">${c.kick}</div><div class="wr-stickers">${c.odd.map(([e, l, v, u], k) => `<div class="st" style="--r:${[-4, 3, -2, 5][k % 4]}deg;--sb:${["#e8f84a", "#fb923c", "#a3e635", "#f0abfc"][k % 4]}"><span class="e">${e}</span><b>${escapeHtml(v)}</b><small>${escapeHtml(u)}</small><span class="l">${escapeHtml(l)}</span></div>`).join("")}</div>`;
+      break;
+    }
+    case "summary": {
+      cls = "center";
+      inner = `<div class="wr-emoji">🏆</div><div class="wr-kick">${c.kick}</div>
+        <div class="wr-list">${wrSummaryRows(S).map(([e, l, v]) => `<div class="wr-li"><span class="e">${e}</span><span class="l">${l}</span><b>${v}</b></div>`).join("")}</div>
+        ${line}<button class="wr-share" id="wrShare">SAVE / SHARE IMAGE</button>`;
+      break;
+    }
+    default: {
+      cls = "center";
+      inner = `${c.emoji ? `<div class="wr-emoji">${c.emoji}</div>` : ""}<div class="wr-kick">${escapeHtml(c.kick)}</div>${wrBig(c)}${line}`;
+    }
+  }
+  return `<div class="wr-card ${cls}" style="--wbg:${c.bg};--wink:${c.ink || "#fff"}">${inner}</div>`;
 }
+
 let wrState = null;
 function openWrapped() {
   const S = wrStats(wrappedYearForce()), cards = wrCards(S);
