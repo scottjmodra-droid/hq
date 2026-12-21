@@ -2832,7 +2832,7 @@ const RPE_LABEL = ["", "Very Easy", "Easy", "Moderate", "Moderate", "Hard", "Har
 const STORAGE_KEY = "hq:sessions";
 const SETTINGS_KEY = "hq:settings";
 const PLAN_KEY = "hq:plan";
-const APP_VERSION = "5.7";
+const APP_VERSION = "5.8";
 
 // Default weekly training plan (DOW 0=Sun … 6=Sat)
 const DEFAULT_PLAN = {
@@ -5770,6 +5770,10 @@ function wrDonut(kinds, col) {
     const a1 = a0 + (m / tot) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0, R = 92, r = 58;
     const p = (a, rr) => `${(100 + rr * Math.cos(a)).toFixed(1)},${(100 + rr * Math.sin(a)).toFixed(1)}`;
     out += `<path class="wr-seg" style="animation-delay:${i * 0.12}s" d="M${p(a0, R)} A${R},${R} 0 ${large} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${large} 0 ${p(a0, r)} Z" fill="${col(k)}"/>`;
+    if (m / tot >= 0.04) {   // emoji in the middle of each segment big enough to hold one
+      const am = (a0 + a1) / 2, ic = (DISCIPLINE_CONFIG[k] || {}).icon || (k === "Mind" ? "🧘" : k === "Walk" ? "🚶" : "•");
+      out += `<text class="wr-seg" style="animation-delay:${0.3 + i * 0.12}s" x="${(100 + 75 * Math.cos(am)).toFixed(1)}" y="${(100 + 75 * Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${m / tot >= 0.12 ? 20 : 15}">${ic}</text>`;
+    }
     a0 = a1;
   });
   const top = kinds[0], name = k => k === "Mind" ? "Pilates/Yoga" : k;
